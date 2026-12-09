@@ -18,7 +18,7 @@ import { ParallelPassages } from './ParallelPassages'
 import { RelatedVerses } from './RelatedVerses'
 import { DictationField } from './DictationField'
 import { VoiceNoteControl } from './VoiceNoteControl'
-import { stopDictation } from '../speech/dictation'
+import { releaseDictation, stopDictation } from '../speech/dictation'
 
 type VerseFormProps = {
   verse: Verse | null
@@ -248,7 +248,7 @@ export function VerseForm({
         canContinue={parseReference(reference) !== null}
         note={t('listenSeparate')}
         onVerse={() => {
-          stopDictation()
+          releaseDictation()
           const parsed = parseReference(reference)
           const canonical = parsed
             ? peekVerse(versionId, parsed.bookIndex, parsed.chapter, parsed.verse)?.trim()
@@ -260,7 +260,7 @@ export function VerseForm({
           listen.speakText(text)
         }}
         onChapter={() => {
-          stopDictation()
+          releaseDictation()
           const parsed = parseReference(reference)
           if (!parsed) return
           listen.start(
@@ -270,7 +270,7 @@ export function VerseForm({
           )
         }}
         onContinue={() => {
-          stopDictation()
+          releaseDictation()
           const parsed = parseReference(reference)
           if (!parsed) return
           listen.start(

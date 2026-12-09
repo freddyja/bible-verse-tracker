@@ -11,6 +11,8 @@ type ExploreGridProps = {
   onGrow: () => void
   onSaved: () => void
   onListen: () => void
+  /** Hide the Listen tile where speechSynthesis is missing, such as an in-app browser. */
+  showListen?: boolean
 }
 
 const stroke = {
@@ -29,7 +31,18 @@ function TileIcon({ children }: { children: ReactNode }) {
   )
 }
 
-export function ExploreGrid({ onSermon, onPrayer, onGospel, onRead, onTopics, onPlan, onGrow, onSaved, onListen }: ExploreGridProps) {
+export function ExploreGrid({
+  onSermon,
+  onPrayer,
+  onGospel,
+  onRead,
+  onTopics,
+  onPlan,
+  onGrow,
+  onSaved,
+  onListen,
+  showListen = true,
+}: ExploreGridProps) {
   const { t } = useLanguage()
   const tiles = [
     {
@@ -131,6 +144,7 @@ export function ExploreGrid({ onSermon, onPrayer, onGospel, onRead, onTopics, on
       ),
     },
   ] as const
+  const visibleTiles = showListen ? tiles : tiles.filter((tile) => tile.id !== 'listen')
 
   return (
     <section className="explore" aria-labelledby="explore-title">
@@ -138,7 +152,7 @@ export function ExploreGrid({ onSermon, onPrayer, onGospel, onRead, onTopics, on
         {t('explore')}
       </h2>
       <div className="explore-grid">
-        {tiles.map((tile) => (
+        {visibleTiles.map((tile) => (
           <button key={tile.id} type="button" className="explore-tile" data-tile={tile.id} onClick={tile.onClick}>
             {tile.icon}
             <span>{tile.label}</span>

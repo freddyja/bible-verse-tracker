@@ -81,7 +81,8 @@ export function ListenBar({
           </button>
         </div>
       ) : null}
-      {listen.refused && !active ? <p className="field-note">{t('listenRefused')}</p> : null}
+      {listen.quiet && !active ? <p className="field-note">{t('listenNoSound')}</p> : null}
+      {listen.refused && !listen.quiet && !active ? <p className="field-note">{t('listenRefused')}</p> : null}
       {note && !active ? <p className="field-note">{note}</p> : null}
     </div>
   )

@@ -1,16 +1,20 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Language } from '../i18n/messages'
 import { useLanguage } from '../i18n/useLanguage'
-import { loadVerse } from '../scripture/api'
+import { loadVerse, peekVerse } from '../scripture/api'
 import { BOOKS } from '../scripture/books'
+import { releaseDictation } from '../speech/dictation'
 import { readVoicePrefs, setVoiceStyle, useVoicePrefs, type VoiceStyle } from '../speech/prefs'
 import {
   applyVoice,
   canSpeak,
   cancelSpeech,
   ignoredSpeechError,
+  isIosDevice,
+  preparePlaybackSession,
   speakWhenReady,
-  whenVoicesReady,
+  warmUpIosSpeech,
+  watchForSpeechStart,
 } from '../speech/voices'
 
 const JOHN_INDEX = BOOKS.findIndex((book) => book.id === 'jhn')
@@ -27,6 +31,14 @@ const STYLES: { id: VoiceStyle; label: 'voiceStyleCalm' | 'voiceStyleClear' | 'v
   { id: 'clear', label: 'voiceStyleClear' },
   { id: 'warm', label: 'voiceStyleWarm' },
 ]
+
+function immediateSample(versionId: string, language: Language): { text: string; cached: boolean } {
+  if (JOHN_INDEX >= 0) {
+    const cached = peekVerse(versionId, JOHN_INDEX, 3, 16)?.trim()
+    if (cached) return { text: cached, cached: true }
+  }
+  return { text: FALLBACK[language], cached: false }
+}
 
 async function sampleText(versionId: string, language: Language): Promise<string> {
   if (JOHN_INDEX < 0) return FALLBACK[language]
@@ -69,20 +81,6 @@ export function VoiceSettings() {
     if (!ok) setFailed(true)
   }
 
-  function speakAttempt(
-    text: string,
-    token: number,
-    pitchOnly: boolean,
-    waitForCancel: boolean,
-    pitchRetries: number,
-  ) {
-    if (previewToken.current !== token) return
-    whenVoicesReady(
-      () => previewToken.current === token,
-      () => speakPrepared(text, token, pitchOnly, waitForCancel, pitchRetries),
-    )
-  }
-
   function speakPrepared(
     text: string,
     token: number,
@@ -95,9 +93,10 @@ export function VoiceSettings() {
     try {
       utterance = new SpeechSynthesisUtterance(text)
       applyVoice(utterance, language, readVoicePrefs(), { pitchOnly })
-    } catch {
+    } catch (error) {
+      console.warn('Could not prepare the voice sample', error)
       if (!pitchOnly) {
-        speakAttempt(text, token, true, true, pitchRetries)
+        speakPrepared(text, token, true, true, pitchRetries)
         return
       }
       finishPreview(token, false)
@@ -107,17 +106,20 @@ export function VoiceSettings() {
     let started = false
     let settled = false
     let queuedAt = 0
+    let cancelWatch = () => {}
     const fallback = (nextPitchRetries: number) => {
       if (settled || previewToken.current !== token) return
       settled = true
+      cancelWatch()
       const interrupted = cancelSpeech()
-      window.setTimeout(() => {
-        speakAttempt(text, token, true, interrupted, nextPitchRetries)
-      }, 0)
+      const retry = () => speakPrepared(text, token, true, interrupted && !isIosDevice(), nextPitchRetries)
+      if (isIosDevice()) retry()
+      else window.setTimeout(retry, 0)
     }
 
     utterance.onstart = () => {
       started = true
+      cancelWatch()
     }
     utterance.onend = () => {
       if (settled || previewToken.current !== token) return
@@ -132,6 +134,7 @@ export function VoiceSettings() {
       finishPreview(token, true)
     }
     utterance.onerror = (event) => {
+      if (!ignoredSpeechError(event.error)) console.warn('Voice sample error', event.error)
       if (settled || previewToken.current !== token) return
       const ignored = ignoredSpeechError(event.error)
       // A chosen voice that never starts, or that the engine rejects, speaks
@@ -149,16 +152,35 @@ export function VoiceSettings() {
       finishPreview(token, ignored && started)
     }
 
+    cancelWatch = watchForSpeechStart(
+      () => started || settled || previewToken.current !== token,
+      () => {
+        if (started || settled || previewToken.current !== token) return
+        console.warn('Voice sample did not start')
+        settled = true
+        cancelWatch()
+        try {
+          window.speechSynthesis.cancel()
+        } catch (error) {
+          console.warn('Could not cancel the voice sample', error)
+        }
+        finishPreview(token, false)
+      },
+    )
     speakWhenReady(
       utterance,
       () => previewToken.current === token && !settled,
       () => {
         if (previewToken.current !== token || settled) return
         if (!pitchOnly || pitchRetries < 1) fallback(pitchOnly ? pitchRetries + 1 : 0)
-        else finishPreview(token, false)
+        else {
+          settled = true
+          cancelWatch()
+          finishPreview(token, false)
+        }
       },
       {
-        waitForCancel,
+        waitForCancel: waitForCancel && !isIosDevice(),
         onQueued: () => {
           queuedAt = Date.now()
         },
@@ -170,13 +192,23 @@ export function VoiceSettings() {
     if (!supported) return
     // One token and at most one cancel for this tap. Bumping the token and
     // canceling in a separate halt step lets Chrome drop the sample that follows.
+    releaseDictation()
+    preparePlaybackSession()
     const token = ++previewToken.current
     setFailed(false)
     setPlaying(true)
     const interrupted = cancelSpeech()
+    if (isIosDevice()) warmUpIosSpeech(language)
+    const sample = immediateSample(versionId, language)
+    const waitForCancel = interrupted && !isIosDevice()
+    // iOS must speak before this click returns. A cached verse can too.
+    if (isIosDevice() || sample.cached) {
+      speakPrepared(sample.text, token, false, waitForCancel, 0)
+      return
+    }
     void sampleText(versionId, language).then((text) => {
       if (previewToken.current !== token) return
-      speakAttempt(text, token, false, interrupted, 0)
+      speakPrepared(text, token, false, waitForCancel, 0)
     })
   }
 

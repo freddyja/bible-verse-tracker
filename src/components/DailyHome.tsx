@@ -19,6 +19,7 @@ type DailyHomeProps = {
   onOpenGrow: () => void
   onOpenSavedTab: () => void
   onOpenListen: () => void
+  listenSupported?: boolean
 }
 
 export function DailyHome({
@@ -35,6 +36,7 @@ export function DailyHome({
   onOpenGrow,
   onOpenSavedTab,
   onOpenListen,
+  listenSupported = true,
 }: DailyHomeProps) {
   const passage = dailyVerse()
 
@@ -57,6 +59,7 @@ export function DailyHome({
         onGrow={onOpenGrow}
         onSaved={onOpenSavedTab}
         onListen={onOpenListen}
+        showListen={listenSupported}
       />
       <DailyStudy bookIndex={passage.bookIndex} chapter={passage.chapter} verse={passage.verse} />
     </div>

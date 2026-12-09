@@ -4,11 +4,17 @@ import type { PassageRef } from '../scripture/passages'
 
 export type ListenMode = 'verse' | 'chapter' | 'continue'
 
-function afterLoaded(
-  chapters: string[][],
+/**
+ * The next verse to speak, one utterance at a time.
+ * Chapter mode stops at the end of this chapter. Continue walks forward.
+ * Verse mode speaks only the verse that was tapped.
+ */
+export function nextSpokenPassage(
+  chapters: readonly string[][],
   passage: PassageRef,
   mode: ListenMode,
 ): PassageRef | null {
+  if (mode === 'verse') return null
   const verseCount = chapters[passage.chapter - 1]?.length ?? 0
   if (passage.verse < verseCount) {
     return { bookIndex: passage.bookIndex, chapter: passage.chapter, verse: passage.verse + 1 }
@@ -39,7 +45,7 @@ export function passageAfterSync(
   if (mode === 'verse') return null
   const chapters = peekBook(versionId, passage.bookIndex)
   if (!chapters) return undefined
-  return afterLoaded(chapters, passage, mode)
+  return nextSpokenPassage(chapters, passage, mode)
 }
 
 /** The next verse to read, or null when this mode should stop. */
@@ -50,5 +56,5 @@ export async function passageAfter(
 ): Promise<PassageRef | null> {
   if (mode === 'verse') return null
   const chapters = await loadBook(versionId, passage.bookIndex)
-  return afterLoaded(chapters, passage, mode)
+  return nextSpokenPassage(chapters, passage, mode)
 }
