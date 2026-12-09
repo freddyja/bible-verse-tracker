@@ -534,6 +534,7 @@ export default function App() {
             onOpenPlan={() => openPanel(reading.plan ? 'plan' : 'options')}
             onOpenGrow={() => selectTab('grow')}
             onOpenSavedTab={() => selectTab('saved')}
+            listenSupported={listen.supported}
             onOpenListen={() => {
               const passage = dailyVerse()
               listen.stop()

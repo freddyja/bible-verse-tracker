@@ -16,6 +16,8 @@
     "build:topics": "node scripts/build-topics.mjs",
     "check:topics": "node --experimental-strip-types scripts/check-topics.mjs",
     "check:gospel": "node --experimental-strip-types scripts/check-gospel.mjs",
+    "check:speech": "npx --yes vite-node scripts/check-speech.ts",
+    "check:voices": "npx --yes vite-node scripts/check-voices.ts",
     "build:meaning": "node scripts/build-meaning.mjs",
     "build:lexicon": "node scripts/build-lexicon.mjs",
     "build:study": "node scripts/build-study.mjs",

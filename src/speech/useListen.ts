@@ -3,9 +3,21 @@ import type { Language } from '../i18n/messages'
 import { loadBook, loadVerse, peekVerse } from '../scripture/api'
 import { BOOKS } from '../scripture/books'
 import type { PassageRef } from '../scripture/passages'
+import { releaseDictation } from './dictation'
 import { passageAfter, passageAfterSync, type ListenMode } from './passageQueue'
 import { readVoicePrefs } from './prefs'
-import { applyVoice, canSpeak, cancelSpeech, ignoredSpeechError, speakWhenReady, whenVoicesReady } from './voices'
+import {
+  applyVoice,
+  canSpeak,
+  cancelSpeech,
+  ignoredSpeechError,
+  isIosDevice,
+  keepsSpeechAlive,
+  preparePlaybackSession,
+  speakWhenReady,
+  warmUpIosSpeech,
+  watchForSpeechStart,
+} from './voices'
 
 type Status = 'idle' | 'playing' | 'paused'
 
@@ -21,6 +33,8 @@ type Session = {
 export type ListenController = {
   supported: boolean
   refused: boolean
+  /** Speech never started. The reader should mention volume and the silent switch. */
+  quiet: boolean
   status: Status
   passage: PassageRef | null
   start: (mode: ListenMode, passage: PassageRef, text?: string) => void
@@ -37,6 +51,7 @@ export function useListen(
 ): ListenController {
   const [session, setSession] = useState<Session | null>(null)
   const [refused, setRefused] = useState(false)
+  const [quiet, setQuiet] = useState(false)
   const sessionRef = useRef<Session | null>(null)
   const onMoveRef = useRef(onMove)
   const languageRef = useRef(language)
@@ -78,7 +93,21 @@ export function useListen(
     utteranceStartedRef.current = false
     markUtteranceSettledRef.current = null
     commit(null)
-    if (refusedSpeech) setRefused(true)
+    if (refusedSpeech) {
+      setQuiet(false)
+      setRefused(true)
+    }
+  }
+
+  /** Nothing audible started. Clear the playing state and say so. */
+  function miss(current: Session) {
+    if (sessionRef.current?.generation !== current.generation) return
+    generationRef.current += 1
+    utteranceStartedRef.current = false
+    markUtteranceSettledRef.current = null
+    commit(null)
+    setRefused(false)
+    setQuiet(true)
   }
 
   /** Clear playing UI when speech stops without an intentional pause. */
@@ -114,11 +143,7 @@ export function useListen(
     if (sessionRef.current?.generation !== current.generation) return
     const withText: Session = { ...current, spokenText: text, status: 'playing' }
     commit(withText)
-
-    whenVoicesReady(
-      () => sessionRef.current?.generation === current.generation,
-      () => beginUtterance(current, text, delay, pitchOnly),
-    )
+    beginUtterance(current, text, delay, pitchOnly)
   }
 
   function beginUtterance(current: Session, text: string, delay: boolean, pitchOnly: boolean) {
@@ -128,7 +153,8 @@ export function useListen(
     try {
       utterance = new SpeechSynthesisUtterance(text)
       applyVoice(utterance, languageRef.current, readVoicePrefs(), { pitchOnly })
-    } catch {
+    } catch (error) {
+      console.warn('Could not prepare speech', error)
       if (!pitchOnly) {
         utter(current, text, true, true)
         return
@@ -140,10 +166,12 @@ export function useListen(
     let settled = false
     let started = false
     let queuedAt = 0
+    let cancelWatch = () => {}
     const stillCurrent = () => sessionRef.current?.generation === current.generation
     const markSettled = () => {
       if (settled) return false
       settled = true
+      cancelWatch()
       utteranceStartedRef.current = false
       if (markUtteranceSettledRef.current === markSettled) {
         markUtteranceSettledRef.current = null
@@ -160,6 +188,7 @@ export function useListen(
 
     utterance.onstart = () => {
       started = true
+      cancelWatch()
       if (stillCurrent() && !settled) utteranceStartedRef.current = true
     }
     utterance.onend = () => {
@@ -177,6 +206,7 @@ export function useListen(
       goNext(live)
     }
     utterance.onerror = (event) => {
+      if (!ignoredSpeechError(event.error)) console.warn('Speech readback error', event.error)
       if (settled) return
       const live = sessionRef.current
       if (!live || live.generation !== current.generation) return
@@ -194,17 +224,34 @@ export function useListen(
       fail(live, true)
     }
 
-    if (delay) cancelSpeech()
+    if (delay && !isIosDevice()) cancelSpeech()
+    cancelWatch = watchForSpeechStart(
+      () => started || settled || !stillCurrent(),
+      () => {
+        if (started || settled || !stillCurrent()) return
+        console.warn('Read aloud did not start')
+        if (!markSettled()) return
+        try {
+          window.speechSynthesis.cancel()
+        } catch (error) {
+          console.warn('Could not cancel speech after a silent start', error)
+        }
+        miss(current)
+      },
+    )
     speakWhenReady(
       utterance,
       () => stillCurrent() && !settled && sessionRef.current?.status === 'playing',
       () => {
         if (!stillCurrent()) return
         if (!pitchOnly) retryPitch()
-        else fail(current, true)
+        else {
+          if (!markSettled()) return
+          fail(current, true)
+        }
       },
       {
-        waitForCancel: delay,
+        waitForCancel: delay && !isIosDevice(),
         onQueued: () => {
           queuedAt = Date.now()
         },
@@ -298,15 +345,17 @@ export function useListen(
     else void speakAfterLoad(next, true)
   }
 
-  function primeSpeech() {
-    try {
-      const primer = new SpeechSynthesisUtterance(' ')
-      primer.volume = 0
-      applyVoice(primer, languageRef.current, readVoicePrefs())
-      window.speechSynthesis.speak(primer)
-    } catch {
-      // A phone that cannot speak still shows the words.
-    }
+  /** Speak from a tap. On iPhone and iPad, warm up and speak before this function returns. */
+  function beginFromTap(next: Session, interrupted: boolean) {
+    if (isIosDevice()) warmUpIosSpeech(languageRef.current)
+    speakNow(next, interrupted && !isIosDevice())
+  }
+
+  function prepareReadback() {
+    releaseDictation()
+    preparePlaybackSession()
+    setRefused(false)
+    setQuiet(false)
   }
 
   function start(mode: ListenMode, passage: PassageRef, text?: string) {
@@ -314,7 +363,7 @@ export function useListen(
       setRefused(true)
       return
     }
-    setRefused(false)
+    prepareReadback()
     generationRef.current += 1
     utteranceStartedRef.current = false
     markUtteranceSettledRef.current = null
@@ -330,18 +379,17 @@ export function useListen(
       freeText: null,
       spokenText: spoken ?? null,
     }
-    if (!spoken) primeSpeech()
     commit(next)
     onMoveRef.current(passage)
     prefetchAhead(next)
-    speakNow(next, interrupted)
+    beginFromTap(next, interrupted)
   }
 
   function speakText(text: string) {
     if (!canSpeak()) return
     const trimmed = text.trim()
     if (!trimmed) return
-    setRefused(false)
+    prepareReadback()
     generationRef.current += 1
     utteranceStartedRef.current = false
     markUtteranceSettledRef.current = null
@@ -355,7 +403,7 @@ export function useListen(
       spokenText: trimmed,
     }
     commit(next)
-    speakNow(next, interrupted)
+    beginFromTap(next, interrupted)
   }
 
   function pause() {
@@ -363,30 +411,41 @@ export function useListen(
     if (!current || current.status !== 'playing') return
     if (!canSpeak()) return
     commit({ ...current, status: 'paused' })
-    window.speechSynthesis.pause()
+    try {
+      window.speechSynthesis.pause()
+    } catch (error) {
+      console.warn('speechSynthesis.pause failed', error)
+    }
   }
 
   function resume() {
     const current = sessionRef.current
     if (!current || current.status !== 'paused') return
     if (!canSpeak()) return
+    prepareReadback()
     const synth = window.speechSynthesis
     if (synth.paused && synth.speaking) {
       commit({ ...current, status: 'playing' })
-      synth.resume()
+      try {
+        synth.resume()
+      } catch (error) {
+        console.warn('speechSynthesis.resume failed', error)
+      }
       return
     }
+    const interrupted = cancelSpeech()
     generationRef.current += 1
     utteranceStartedRef.current = false
     markUtteranceSettledRef.current = null
     const next = { ...current, generation: generationRef.current, status: 'playing' as const }
     commit(next)
-    speakNow(next, false)
+    beginFromTap(next, interrupted)
   }
 
-  // Chrome can stall long utterances; a pause/resume nudge keeps many engines alive.
+  // Chrome can stall a long utterance. iOS pause/resume stops the reading, so it stays off there.
+  // Chapter and continue already speak one verse at a time.
   useEffect(() => {
-    if (session?.status !== 'playing' || !canSpeak()) return
+    if (session?.status !== 'playing' || !canSpeak() || !keepsSpeechAlive()) return
     const timer = window.setInterval(() => {
       const synth = window.speechSynthesis
       if (!synth.speaking || synth.paused) return
@@ -495,12 +554,15 @@ export function useListen(
     markUtteranceSettledRef.current = null
     sessionRef.current = null
     setSession(null)
+    setRefused(false)
+    setQuiet(false)
     window.speechSynthesis?.cancel()
   }, [language, versionId])
 
   return {
     supported: canSpeak(),
     refused,
+    quiet,
     status: session?.status ?? 'idle',
     passage: session?.passage ?? null,
     start,

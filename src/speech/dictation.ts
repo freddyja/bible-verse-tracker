@@ -1,4 +1,5 @@
 import type { Language } from '../i18n/messages'
+import { isIosDevice } from './voices'
 
 /**
  * Speech-recognition locale for the app language.
@@ -55,6 +56,8 @@ type DictationEngine = {
   start: () => void
   stop: () => void
   abort: () => void
+  /** Some engines expose the capture they opened. Others release it on abort(). */
+  stream?: MediaStream
 }
 
 type DictationCtor = new () => DictationEngine
@@ -76,11 +79,7 @@ type Session = {
 
 /** iOS ends each phrase. Leaving continuous on there often fails the whole session. */
 function prefersContinuous(): boolean {
-  if (typeof navigator === 'undefined') return true
-  const ua = navigator.userAgent
-  if (/iPhone|iPad|iPod/.test(ua)) return false
-  if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return false
-  return true
+  return !isIosDevice()
 }
 
 function dictationCtor(): DictationCtor | null {
@@ -120,8 +119,20 @@ function detach(engine: DictationEngine | null) {
   engine.onend = null
   try {
     engine.abort()
-  } catch {
-    // The engine may already be stopped.
+  } catch (error) {
+    console.warn('Could not abort dictation', error)
+  }
+}
+
+function releaseStream(engine: DictationEngine | null) {
+  const stream = engine?.stream
+  if (!stream) return
+  for (const track of stream.getTracks()) {
+    try {
+      track.stop()
+    } catch (error) {
+      console.warn('Could not release the dictation microphone', error)
+    }
   }
 }
 
@@ -218,6 +229,23 @@ function scheduleRestart(session: Session) {
       endSession(session, session.everHeard ? 'end' : 'error', 'failed')
     }
   }, 160)
+}
+
+/**
+ * Stop dictation at once and release the microphone before Read Out Loud.
+ * abort() drops any in-progress phrase so the mic is not still open when speech starts.
+ */
+export function releaseDictation() {
+  const session = active
+  if (!session || session.done) return
+  session.stopped = true
+  session.accepting = false
+  if (session.restartTimer) {
+    window.clearTimeout(session.restartTimer)
+    session.restartTimer = 0
+  }
+  releaseStream(session.recognition)
+  endSession(session, 'end')
 }
 
 /**

@@ -8,6 +8,7 @@ import { ReadChrome } from './ReadChrome'
 import { ScriptureText } from './ScriptureText'
 import { BookArt } from './BookArt'
 import { VerseSheet } from './VerseSheet'
+import { releaseDictation } from '../speech/dictation'
 import type { ListenController } from '../speech/useListen'
 import { loadBook } from '../scripture/api'
 import { BOOKS } from '../scripture/books'
@@ -407,6 +408,7 @@ export function ChapterReader({
         listenSupported={listen.supported}
         onListen={() => {
           if (pickedText === undefined) return
+          releaseDictation()
           listen.start('verse', picked, pickedText)
         }}
         onClose={() => {
@@ -454,14 +456,17 @@ export function ChapterReader({
           canContinue={chapterStart !== null && chapterText !== undefined}
           onVerse={() => {
             if (!picked || pickedText === undefined) return
+            releaseDictation()
             listen.start('verse', picked, pickedText)
           }}
           onChapter={() => {
             if (!chapterStart || chapterText === undefined) return
+            releaseDictation()
             listen.start('chapter', chapterStart, chapterText)
           }}
           onContinue={() => {
             if (!chapterStart || chapterText === undefined) return
+            releaseDictation()
             listen.start('continue', chapterStart, chapterText)
           }}
         />

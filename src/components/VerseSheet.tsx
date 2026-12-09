@@ -229,25 +229,24 @@ export function VerseSheet({
                 </button>
               </li>
             ))}
-            <li>
-              <button
-                id="verse-tool-listen"
-                type="button"
-                className="verse-tool"
-                disabled={!listenSupported}
-                onClick={() => {
-                  onListen()
-                  onClose()
-                }}
-              >
-                <span className="verse-tool-copy">
-                  <span className="verse-tool-label">{t('listenVerse')}</span>
-                  <span className="verse-tool-hint">
-                    {listenSupported ? t('toolListenHint') : t('listenUnavailable')}
+            {listenSupported ? (
+              <li>
+                <button
+                  id="verse-tool-listen"
+                  type="button"
+                  className="verse-tool"
+                  onClick={() => {
+                    onListen()
+                    onClose()
+                  }}
+                >
+                  <span className="verse-tool-copy">
+                    <span className="verse-tool-label">{t('listenVerse')}</span>
+                    <span className="verse-tool-hint">{t('toolListenHint')}</span>
                   </span>
-                </span>
-              </button>
-            </li>
+                </button>
+              </li>
+            ) : null}
             <li>
               <button id="verse-tool-save" type="button" className="verse-tool" onClick={() => openTool('save')}>
                 <span className="verse-tool-copy">

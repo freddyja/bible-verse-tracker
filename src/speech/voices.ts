@@ -21,6 +21,41 @@ export function canSpeak(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window
 }
 
+/**
+ * iPhone, iPad, and iPadOS (which reports a desktop Mac user agent).
+ * Speech on these must start inside the tap. pause/resume is unreliable there.
+ */
+export function isIosDevice(): boolean {
+  if (typeof navigator === 'undefined') return false
+  const ua = navigator.userAgent || ''
+  if (/iPhone|iPad|iPod/.test(ua)) return true
+  return navigator.platform === 'MacIntel' && (navigator.maxTouchPoints ?? 0) > 1
+}
+
+/** Chrome can stall a long utterance. The same nudge cuts iOS speech off. */
+export function keepsSpeechAlive(): boolean {
+  return !isIosDevice()
+}
+
+type PlaybackNavigator = Navigator & {
+  audioSession?: { type?: string }
+}
+
+/**
+ * Play speech even when the iPhone silent switch is on.
+ * Browsers without the Audio Session API are left alone.
+ */
+export function preparePlaybackSession(): void {
+  if (typeof navigator === 'undefined') return
+  const session = (navigator as PlaybackNavigator).audioSession
+  if (!session || typeof session.type !== 'string') return
+  try {
+    session.type = 'playback'
+  } catch (error) {
+    console.warn('Could not set audio session to playback', error)
+  }
+}
+
 export function utteranceLanguage(language: Language): string {
   return utteranceLang[language]
 }
@@ -38,8 +73,8 @@ export function cancelSpeech(): boolean {
     if (!synth.speaking && !synth.pending) return false
     synth.cancel()
     return true
-  } catch {
-    // The engine can refuse a cancel before the first utterance.
+  } catch (error) {
+    console.warn('speechSynthesis.cancel failed', error)
     return false
   }
 }
@@ -51,9 +86,34 @@ export function ignoredSpeechError(error: string | undefined): boolean {
 const CANCEL_SETTLE_MS = 100
 const CANCEL_GIVE_UP_MS = 400
 
+/** How long to wait for onstart before telling the reader there was no sound. */
+export const SPEECH_START_GRACE_MS = 1500
+
+function speakNow(
+  synth: SpeechSynthesis,
+  utterance: SpeechSynthesisUtterance,
+  onSpeakError: () => void,
+  onQueued?: () => void,
+) {
+  try {
+    if (synth.paused) synth.resume()
+  } catch (error) {
+    console.warn('speechSynthesis.resume failed', error)
+  }
+  try {
+    synth.speak(utterance)
+    onQueued?.()
+  } catch (error) {
+    console.warn('speechSynthesis.speak failed', error)
+    onSpeakError()
+  }
+}
+
 /**
- * Speak after a cancel from this turn has finished clearing the queue.
- * Chrome applies cancel asynchronously and drops an utterance queued before that.
+ * Speak inside the current turn.
+ * iOS drops speech that starts after a timer, so it always speaks now.
+ * Chrome drops a speak queued in the same turn as cancel(), so only that
+ * case waits for the queue to clear.
  */
 export function speakWhenReady(
   utterance: SpeechSynthesisUtterance,
@@ -65,15 +125,23 @@ export function speakWhenReady(
     onSpeakError()
     return
   }
+  preparePlaybackSession()
   const synth = window.speechSynthesis
-  const settleMs = options?.waitForCancel ? CANCEL_SETTLE_MS : 0
+  const deferForCancel = Boolean(options?.waitForCancel) && !isIosDevice()
+  if (!deferForCancel) {
+    if (!isCurrent()) return
+    speakNow(synth, utterance, onSpeakError, options?.onQueued)
+    return
+  }
+  const settleMs = CANCEL_SETTLE_MS
   const started = Date.now()
   const step = () => {
     if (!isCurrent()) return
     let busy = false
     try {
       busy = Boolean(synth.speaking || synth.pending)
-    } catch {
+    } catch (error) {
+      console.warn('speechSynthesis state failed', error)
       busy = false
     }
     const age = Date.now() - started
@@ -81,67 +149,42 @@ export function speakWhenReady(
       window.setTimeout(step, 20)
       return
     }
-    try {
-      if (synth.paused) synth.resume()
-    } catch {
-      // speak() below still runs when resume is refused.
-    }
-    try {
-      synth.speak(utterance)
-      options?.onQueued?.()
-    } catch {
-      onSpeakError()
-    }
+    speakNow(synth, utterance, onSpeakError, options?.onQueued)
   }
   window.setTimeout(step, 0)
 }
 
-const VOICES_WAIT_MS = 1200
-const VOICES_POLL_MS = 80
+/**
+ * Call onMissed if speech has not started when the timer fires.
+ * The returned function cancels the watch.
+ */
+export function watchForSpeechStart(hasStarted: () => boolean, onMissed: () => void, graceMs = SPEECH_START_GRACE_MS): () => void {
+  const timer = window.setTimeout(() => {
+    if (!hasStarted()) onMissed()
+  }, graceMs)
+  return () => window.clearTimeout(timer)
+}
 
 /**
- * Run once the engine has reported voices. The first getVoices() call is often
- * empty. iOS Safari often never fires voiceschanged, so this also polls.
- * Waiting keeps Read Out Loud from starting before the phone's speech engine
- * is ready. The system voice is left in place.
+ * Silent utterance that unlocks iPhone and iPad speech during the tap.
+ * Returns immediately. The real utterance is spoken by the caller, not after this ends.
  */
-export function whenVoicesReady(isCurrent: () => boolean, run: () => void): void {
-  if (!canSpeak()) {
-    if (isCurrent()) run()
-    return
-  }
-  const synth = window.speechSynthesis
-  const read = (): SpeechSynthesisVoice[] => {
-    try {
-      return synth.getVoices()
-    } catch {
-      return []
+export function warmUpIosSpeech(language: Language): boolean {
+  if (!isIosDevice() || !canSpeak()) return false
+  preparePlaybackSession()
+  try {
+    const primer = new SpeechSynthesisUtterance(' ')
+    applyVoice(primer, language)
+    primer.volume = 0
+    primer.onerror = (event) => {
+      if (!ignoredSpeechError(event.error)) console.warn('Speech warm-up error', event.error)
     }
+    window.speechSynthesis.speak(primer)
+    return true
+  } catch (error) {
+    console.warn('Speech warm-up failed', error)
+    return false
   }
-  if (read().length > 0) {
-    if (isCurrent()) run()
-    return
-  }
-  let finished = false
-  let timer = 0
-  let poll = 0
-  const finish = () => {
-    if (finished) return
-    finished = true
-    synth.removeEventListener?.('voiceschanged', onVoices)
-    window.clearTimeout(timer)
-    window.clearInterval(poll)
-    if (!isCurrent()) return
-    run()
-  }
-  const onVoices = () => {
-    if (read().length > 0) finish()
-  }
-  synth.addEventListener?.('voiceschanged', onVoices)
-  poll = window.setInterval(() => {
-    if (read().length > 0) finish()
-  }, VOICES_POLL_MS)
-  timer = window.setTimeout(finish, VOICES_WAIT_MS)
 }
 
 export type VoiceApplyOptions = {
@@ -155,8 +198,8 @@ export type VoiceApplyOptions = {
 function clearVoice(utterance: SpeechSynthesisUtterance) {
   try {
     utterance.voice = null
-  } catch {
-    // An engine that rejects a cleared voice still speaks on its default.
+  } catch (error) {
+    console.warn('Could not leave the system voice in place', error)
   }
 }
 
@@ -177,8 +220,8 @@ export function applyVoice(
     utterance.lang = utteranceLanguage(language)
     utterance.rate = prosody.rate
     utterance.pitch = prosody.pitch
-  } catch {
-    // The engine can still speak with its own defaults.
+  } catch (error) {
+    console.warn('Could not apply speech pace', error)
   }
   clearVoice(utterance)
 }
