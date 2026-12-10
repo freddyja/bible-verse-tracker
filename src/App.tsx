@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useBibleHistory, type ChapterView } from './hooks/useBibleHistory'
 import { CategoryManager } from './components/CategoryManager'
+import { BookAuthorSheet } from './components/BookAuthorSheet'
 import { ChapterPicker } from './components/ChapterPicker'
 import { ChapterReader } from './components/ChapterReader'
 import { DailyHome } from './components/DailyHome'
@@ -115,6 +116,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [categoryId, setCategoryId] = useState<string | null>(null)
   const [authorId, setAuthorId] = useState<string | null>(null)
+  const [aboutBook, setAboutBook] = useState<number | null>(null)
   const readActive = view.kind === 'tabs' && panel === null && tab === 'read'
   const bible = useBibleHistory(readActive)
   const read = bible.read
@@ -196,6 +198,7 @@ export default function App() {
   }
 
   const listen = useListen(language, versionId, followSpoken)
+  if (aboutBook !== null && aboutBook !== bookIndex) setAboutBook(null)
 
   function showTabs() {
     setPanel(null)
@@ -381,13 +384,47 @@ export default function App() {
                     </div>
                     <h1 className="brand">
                       <nav className="crumb" aria-label={t('readingCrumb')}>
-                        <button type="button" onClick={goBibleBack} disabled={!bible.canBack}>
-                          {read.kind === 'chapter' ? bookName : t('navRead')}
-                        </button>
-                        <span className="crumb-sep" aria-hidden="true">
-                          ›
-                        </span>
-                        <span aria-current="page">{read.kind === 'chapter' ? read.chapter : bookName}</span>
+                        {read.kind === 'chapter' ? (
+                          <>
+                            <button type="button" onClick={goBibleBack} disabled={!bible.canBack}>
+                              {bookName}
+                            </button>
+                            <button
+                              type="button"
+                              className="crumb-about"
+                              aria-haspopup="dialog"
+                              onClick={() => {
+                                if (bookIndex !== null) setAboutBook(bookIndex)
+                              }}
+                            >
+                              {t('aboutThisBook')}
+                            </button>
+                            <span className="crumb-sep" aria-hidden="true">
+                              ›
+                            </span>
+                            <span aria-current="page">{read.chapter}</span>
+                          </>
+                        ) : (
+                          <>
+                            <button type="button" onClick={goBibleBack} disabled={!bible.canBack}>
+                              {t('navRead')}
+                            </button>
+                            <span className="crumb-sep" aria-hidden="true">
+                              ›
+                            </span>
+                            <span aria-current="page">{bookName}</span>
+                            <button
+                              type="button"
+                              className="crumb-about"
+                              aria-haspopup="dialog"
+                              onClick={() => {
+                                if (bookIndex !== null) setAboutBook(bookIndex)
+                              }}
+                            >
+                              {t('aboutThisBook')}
+                            </button>
+                          </>
+                        )}
                       </nav>
                     </h1>
                   </div>
@@ -422,6 +459,9 @@ export default function App() {
             </>
           )}
         </div>
+        {onBibleDrill && aboutBook !== null && aboutBook === bookIndex ? (
+          <BookAuthorSheet bookIndex={aboutBook} onClose={() => setAboutBook(null)} />
+        ) : null}
         {onReadSurface ? <VersionPicker /> : null}
         {onReadSurface && read.kind === 'chapter' ? <RedLetterToggle /> : null}
       </header>

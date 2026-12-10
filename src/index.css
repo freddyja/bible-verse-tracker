@@ -128,6 +128,7 @@ button {
 
 .title-block {
   min-width: 0;
+  flex: 1;
 }
 
 .brand {
@@ -310,6 +311,7 @@ button {
 
 .bible-history-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
   min-width: 0;
@@ -362,9 +364,28 @@ button {
 .crumb {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
   min-width: 0;
+}
+
+.crumb button.crumb-about {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: rgba(228, 197, 122, 0.1);
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: none;
 }
 
 .crumb button {
@@ -1099,9 +1120,6 @@ main {
   font-weight: 700;
 }
 
-.author-chapter-entry {
-  margin-top: 0.85rem;
-}
 
 .book-link,
 .chapter-link,
@@ -4484,9 +4502,6 @@ main {
   line-height: 1.45;
 }
 
-.reader-tools .button-small {
-  flex: none;
-}
 
 .author-books {
   list-style: none;
