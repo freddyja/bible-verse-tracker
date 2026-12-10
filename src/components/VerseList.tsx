@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { attribution, bookAuthorByIndex, type AuthorChoice } from '../data/bookAuthors'
+import { attributionFrom, bookAuthorByIndex, bookCopy, type AuthorChoice } from '../data/bookAuthors'
 import { categoryDisplayName } from '../data/categoryLabel'
 import type { Category, Verse } from '../data/types'
 import { useLanguage } from '../i18n/useLanguage'
@@ -21,12 +21,12 @@ type VerseListProps = {
 }
 
 function VerseAuthorChip({ bookIndex }: { bookIndex: number }) {
-  const { showAuthors, t } = useLanguage()
+  const { language, showAuthors, t } = useLanguage()
   const [open, setOpen] = useState(false)
   if (!showAuthors) return null
   const entry = bookAuthorByIndex(bookIndex)
   if (!entry) return null
-  const attr = attribution(entry.record)
+  const attr = attributionFrom(bookCopy(entry.record, language).author, entry.record.authorshipStatus)
   const label = attr.chipName ? t('authorAttributed', { name: attr.chipName }) : t('authorUnknown')
   return (
     <div className="card-author">

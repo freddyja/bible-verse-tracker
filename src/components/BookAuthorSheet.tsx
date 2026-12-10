@@ -1,6 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { attribution, bookAuthorByIndex, booksByAuthor, scholarlyNotes } from '../data/bookAuthors'
+import {
+  attributionFrom,
+  bookAuthorByIndex,
+  bookCopy,
+  booksByAuthor,
+  profileCopy,
+  scholarlyNotes,
+  sourceLegend,
+  statusLegend,
+  type SourceType,
+} from '../data/bookAuthors'
+import type { MessageKey } from '../i18n/messages'
 import { useLanguage } from '../i18n/useLanguage'
 import { BOOKS } from '../scripture/books'
 
@@ -35,11 +46,19 @@ function BookAuthorBody({ bookIndex, onClose }: BookAuthorSheetProps) {
   if (!book || !entry) return null
 
   const { record, profile } = entry
-  const attr = attribution(record)
-  const notes = scholarlyNotes(record, profile)
+  const copy = bookCopy(record, language)
+  const person = profileCopy(profile, language)
+  const attr = attributionFrom(copy.author, record.authorshipStatus)
+  const notes = scholarlyNotes({ ...record, note: copy.note }, { ...profile, authorshipNote: person.authorshipNote })
   const showScholarly = record.authorshipStatus === 'disputed' || record.authorshipStatus === 'anonymous'
   const others = booksByAuthor(record.authorId).filter((linked) => linked.bookIndex !== index)
   const bookName = book.names[language]
+  const sourceKey: Record<SourceType, MessageKey> = {
+    eyewitness: 'sourceEyewitness',
+    compiled: 'sourceCompiled',
+    mixed: 'sourceMixed',
+    unknown: 'sourceUnknown',
+  }
 
   return createPortal(
     <dialog
@@ -66,47 +85,59 @@ function BookAuthorBody({ bookIndex, onClose }: BookAuthorSheetProps) {
         </button>
       </div>
       <div className="related-body">
-        {language !== 'en' ? <p className="field-note">{t('meaningEnglish')}</p> : null}
         {attr.unknown ? <p className="author-unknown">{t('authorUnknown')}</p> : null}
         {attr.headingName ? (
-          <p className="author-heading" lang={attr.hedge ? undefined : 'en'}>
+          <p className="author-heading">
             {attr.hedge ? t('authorAttributed', { name: attr.headingName }) : attr.headingName}
           </p>
         ) : null}
         <p className="author-label">{t('authorEra')}</p>
-        <p className="author-era" lang="en">
-          {record.era}
-        </p>
+        <p className="author-era">{copy.era}</p>
         {showScholarly ? (
           <details key={index} className="author-scholarly">
             <summary>{t('authorScholarly')}</summary>
-            <div lang="en">
-              {notes.map((note) => (
-                <p key={note}>{note}</p>
-              ))}
-            </div>
+            <p className="author-legend">{statusLegend(record.authorshipStatus, language)}</p>
+            {notes.map((note) => (
+              <p key={note}>{note}</p>
+            ))}
+            {copy.alternativeTheories.length > 0 ? (
+              <>
+                <h4 className="author-label">{t('authorTheories')}</h4>
+                <ul className="author-theories">
+                  {copy.alternativeTheories.map((theory) => (
+                    <li key={theory}>{theory}</li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </details>
         ) : (
-          <p className="author-note" lang="en">
-            {record.note}
-          </p>
+          <p className="author-note">{copy.note}</p>
         )}
 
-        <section className="author-profile" aria-label={profile.name}>
-          <h3 className="author-person" lang="en">
-            {profile.name}
-          </h3>
-          {profile.era !== record.era ? (
-            <p className="author-meta" lang="en">
-              {profile.era}
-            </p>
-          ) : null}
+        <h4 className="author-label">{t('authorOccupation')}</h4>
+        <p>{copy.occupation}</p>
+        <h4 className="author-label">{t(sourceKey[record.sourceType])}</h4>
+        <p className="author-legend">{sourceLegend(record.sourceType, language)}</p>
+        <p>{copy.sourceNote}</p>
+        <h4 className="author-label">{t('authorWrittenTo')}</h4>
+        <p>{copy.audience}</p>
+        <h4 className="author-label">{t('authorWhy')}</h4>
+        <p>{copy.purpose}</p>
+        <h4 className="author-label">{t('authorPlace')}</h4>
+        <p>{copy.placeWritten}</p>
+        <h4 className="author-label">{t('authorCanon')}</h4>
+        <p>{copy.canonConnections}</p>
+
+        <section className="author-profile" aria-label={person.name}>
+          <h3 className="author-person">{person.name}</h3>
+          {person.era !== copy.era ? <p className="author-meta">{person.era}</p> : null}
           <h4 className="author-label">{t('authorBackground')}</h4>
-          <p lang="en">{profile.background}</p>
+          <p>{person.background}</p>
           <h4 className="author-label">{t('authorRole')}</h4>
-          <p lang="en">{profile.role}</p>
+          <p>{person.role}</p>
           <h4 className="author-label">{t('authorKeyEvents')}</h4>
-          <p lang="en">{profile.keyEvents}</p>
+          <p>{person.keyEvents}</p>
           <h4 className="author-label">{t('authorOtherBooks')}</h4>
           {others.length === 0 ? (
             <p className="field-note">{t('authorOnlyBook')}</p>

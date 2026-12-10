@@ -7,6 +7,7 @@ import { BOOKS, NEW_TESTAMENT_INDEX, type Book, type Testament } from '../script
 import { CANON_SECTIONS, type SectionIcon } from '../scripture/sections'
 import { formatPassage, formatPassageRange, matchBook, parseReference } from '../scripture/passages'
 import { titleCaseTopic } from '../scripture/topics'
+import { BookAuthorSheet } from './BookAuthorSheet'
 import { ScriptureText } from './ScriptureText'
 
 type SearchMode = 'word' | 'topics'
@@ -66,6 +67,7 @@ export function ReadHome({
     if (topicsToken !== 0) setMode('topics')
   }
   const [loaded, setLoaded] = useState<{ key: string; hits: ScriptureHit[]; groups: TopicGroup[] } | null>(null)
+  const [aboutBook, setAboutBook] = useState<number | null>(null)
   const trimmed = query.trim()
   const direct = trimmed ? parseReference(trimmed) : null
   const bookMatch = trimmed && !direct ? matchBook(trimmed) : null
@@ -296,9 +298,11 @@ export function ReadHome({
               offset={section.start}
               language={language}
               onOpen={onOpenBook}
+              onAbout={setAboutBook}
             />
           ))}
           <p className="scripture-note">{t('scriptureNote', { version: versionName })}</p>
+          {aboutBook !== null ? <BookAuthorSheet bookIndex={aboutBook} onClose={() => setAboutBook(null)} /> : null}
           <button type="button" className="text-button" onClick={onOpenCategories}>
             {t('categories')}
           </button>
@@ -355,6 +359,7 @@ function BookGroup({
   offset,
   language,
   onOpen,
+  onAbout,
 }: {
   title: string
   icon: SectionIcon
@@ -362,7 +367,9 @@ function BookGroup({
   offset: number
   language: 'en' | 'es' | 'pt'
   onOpen: (bookIndex: number) => void
+  onAbout: (bookIndex: number) => void
 }) {
+  const { t } = useLanguage()
   return (
     <section className="book-group">
       <h2 className="canon-section">
@@ -370,12 +377,27 @@ function BookGroup({
         <span>{title}</span>
       </h2>
       <div className="book-grid">
-        {books.map((book, index) => (
-          <button key={book.id} type="button" className="book-link" onClick={() => onOpen(offset + index)}>
-            <span className="book-abbr">{book.id.toUpperCase()}</span>
-            <span className="book-name">{book.names[language]}</span>
-          </button>
-        ))}
+        {books.map((book, index) => {
+          const name = book.names[language]
+          const bookIndex = offset + index
+          return (
+            <div key={book.id} className="book-card">
+              <button type="button" className="book-link" onClick={() => onOpen(bookIndex)}>
+                <span className="book-abbr">{book.id.toUpperCase()}</span>
+                <span className="book-name">{name}</span>
+              </button>
+              <button
+                type="button"
+                className="book-info"
+                aria-label={t('aboutBookNamed', { name })}
+                aria-haspopup="dialog"
+                onClick={() => onAbout(bookIndex)}
+              >
+                <span aria-hidden="true">i</span>
+              </button>
+            </div>
+          )
+        })}
       </div>
     </section>
   )

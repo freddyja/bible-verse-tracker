@@ -2,7 +2,22 @@
  * Every canon book resolves to an author profile, including books with no Study "Then" introduction.
  */
 import { existsSync } from 'node:fs'
-import { attribution, bookAuthor, bookIndexSet, booksByAuthor, scholarlyNotes, traditionalName } from '../src/data/bookAuthors.ts'
+import {
+  attribution,
+  attributionFrom,
+  authorDataVersion,
+  bookAuthor,
+  bookCopy,
+  bookIndexSet,
+  booksByAuthor,
+  profileCopy,
+  scholarlyNotes,
+  sourceLegend,
+  statusLegend,
+  traditionalName,
+  type AuthorshipStatus,
+  type SourceType,
+} from '../src/data/bookAuthors.ts'
 import { filterVerses } from '../src/data/filter.ts'
 import type { Verse } from '../src/data/types.ts'
 import { BOOKS } from '../src/scripture/books.ts'
@@ -110,5 +125,72 @@ const sample: Verse[] = [
 const byPaul = filterVerses(sample, '', null, paulBooks)
 assert(byPaul.length === 1 && byPaul[0]?.id === 'rom', 'author filter keeps only books by that author')
 assert(filterVerses(sample, 'shepherd', null, null).length === 1, 'search still works when no author is selected')
+
+assert(authorDataVersion() === '1.3', 'author data is schema 1.3')
+
+const sourceTypes = new Set<SourceType>(['eyewitness', 'compiled', 'mixed', 'unknown'])
+const bookFields = [
+  'author',
+  'era',
+  'note',
+  'occupation',
+  'sourceNote',
+  'audience',
+  'purpose',
+  'placeWritten',
+  'canonConnections',
+] as const
+const profileFields = ['name', 'era', 'background', 'role', 'keyEvents', 'authorshipNote'] as const
+
+for (const book of BOOKS) {
+  const entry = bookAuthor(book.id)
+  assert(entry, book.id)
+  const record = entry.record
+  assert(sourceTypes.has(record.sourceType), `${book.id} has a source type`)
+  for (const field of bookFields) {
+    assert(record[field].trim().length > 0, `${book.id} ${field} is present`)
+  }
+  const disputed = record.authorshipStatus === 'disputed' || record.authorshipStatus === 'anonymous'
+  assert(disputed === record.alternativeTheories.length > 0, `${book.id} theories match its status`)
+  for (const language of ['es', 'pt'] as const) {
+    const copy = bookCopy(record, language)
+    assert(copy.bookName && copy.bookName.trim().length > 0, `${book.id} ${language} book name`)
+    for (const field of bookFields) {
+      assert(copy[field].trim().length > 0, `${book.id} ${language} ${field}`)
+    }
+    if (disputed) {
+      assert(copy.alternativeTheories.length === record.alternativeTheories.length, `${book.id} ${language} theories`)
+      for (const theory of copy.alternativeTheories) assert(theory.trim().length > 0, `${book.id} ${language} theory text`)
+    } else {
+      assert(copy.alternativeTheories.length === 0, `${book.id} ${language} has no theories`)
+    }
+    const person = profileCopy(entry.profile, language)
+    for (const field of profileFields) {
+      assert(person[field].trim().length > 0, `${entry.profile.id} ${language} ${field}`)
+    }
+  }
+  for (const status of ['traditional', 'disputed', 'anonymous'] as AuthorshipStatus[]) {
+    assert(statusLegend(status, 'es').trim().length > 0, `es status legend ${status}`)
+    assert(statusLegend(status, 'pt').trim().length > 0, `pt status legend ${status}`)
+  }
+  assert(sourceLegend(record.sourceType, 'es').trim().length > 0, `${book.id} es source legend`)
+  assert(sourceLegend(record.sourceType, 'pt').trim().length > 0, `${book.id} pt source legend`)
+}
+
+const spanishEphesians = bookAuthor('eph')
+assert(spanishEphesians, 'Ephesians')
+const spanishAttr = attributionFrom(bookCopy(spanishEphesians.record, 'es').author, spanishEphesians.record.authorshipStatus)
+assert(spanishAttr.chipName === 'Pablo' && spanishAttr.hedge, 'Spanish Ephesians names Pablo')
+
+const portugueseHebrews = bookAuthor('heb')
+assert(portugueseHebrews, 'Hebrews')
+const portugueseAttr = attributionFrom(
+  bookCopy(portugueseHebrews.record, 'pt').author,
+  portugueseHebrews.record.authorshipStatus,
+)
+assert(
+  portugueseAttr.unknown && portugueseAttr.hedge && portugueseAttr.headingName === 'Paulo',
+  'Portuguese Hebrews stays anonymous and names Paulo',
+)
 
 console.log('author checks passed')

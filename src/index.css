@@ -1074,6 +1074,35 @@ main {
   gap: 0.45rem;
 }
 
+.book-card {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.book-card .book-link {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-info {
+  flex: none;
+  width: 2.35rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 16px;
+  background: rgba(228, 197, 122, 0.08);
+  color: var(--gold);
+  font-family: var(--font-verse);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.author-chapter-entry {
+  margin-top: 0.85rem;
+}
+
 .book-link,
 .chapter-link,
 .result-open {
@@ -4435,6 +4464,28 @@ main {
   margin: 0.55rem 0 0;
   color: var(--ink-soft);
   line-height: 1.5;
+}
+
+.author-legend {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.author-theories {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.author-theories li {
+  margin-top: 0.4rem;
+  line-height: 1.45;
+}
+
+.reader-tools .button-small {
+  flex: none;
 }
 
 .author-books {

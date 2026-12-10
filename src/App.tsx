@@ -124,7 +124,7 @@ export default function App() {
       ? categoryId
       : null
 
-  const libraryAuthors = useMemo(() => authorsForVerses(library.verses), [library.verses])
+  const libraryAuthors = useMemo(() => authorsForVerses(library.verses, language), [library.verses, language])
   const activeAuthorId =
     authorId !== null && libraryAuthors.some((author) => author.id === authorId) ? authorId : null
   const authorBooks = useMemo(() => (activeAuthorId ? bookIndexSet(activeAuthorId) : null), [activeAuthorId])

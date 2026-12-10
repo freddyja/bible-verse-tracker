@@ -444,6 +444,14 @@ export function ChapterReader({
       <div className="reader-column">
       <div className="reader-tools">
         <p className="tap-hint">{t('scrollHint')}</p>
+        <button
+          type="button"
+          className="button button-ghost button-small"
+          aria-haspopup="dialog"
+          onClick={() => setAboutBook(focused.bookIndex)}
+        >
+          {t('aboutThisBook')}
+        </button>
         <button type="button" className="text-button" onClick={onShowChapters}>
           {t('chapters')}
         </button>

@@ -1,27 +1,46 @@
+import type { Language } from '../i18n/messages.ts'
 import { BOOKS } from '../scripture/books.ts'
 import raw from './bookAuthors.json' with { type: 'json' }
 
 export type AuthorshipStatus = 'traditional' | 'disputed' | 'anonymous'
+export type SourceType = 'eyewitness' | 'compiled' | 'mixed' | 'unknown'
 
-export type BookAuthorRecord = {
-  book: string
-  testament: string
+export type BookText = {
+  bookName?: string
   author: string
-  authorId: string
-  authorshipStatus: AuthorshipStatus
   era: string
   note: string
+  occupation: string
+  sourceNote: string
+  audience: string
+  purpose: string
+  placeWritten: string
+  canonConnections: string
+  alternativeTheories: string[]
 }
 
-export type AuthorProfile = {
-  id: string
+export type BookAuthorRecord = BookText & {
+  book: string
+  testament: string
+  authorId: string
+  authorshipStatus: AuthorshipStatus
+  sourceType: SourceType
+  i18n?: Partial<Record<Exclude<Language, 'en'>, BookText>>
+}
+
+export type ProfileText = {
   name: string
   era: string
   background: string
   role: string
   keyEvents: string
-  books: string[]
   authorshipNote: string
+}
+
+export type AuthorProfile = ProfileText & {
+  id: string
+  books: string[]
+  i18n?: Partial<Record<Exclude<Language, 'en'>, ProfileText>>
 }
 
 export type BookAuthorEntry = {
@@ -50,9 +69,18 @@ export type AuthorChoice = {
   name: string
 }
 
+type LegendI18n = {
+  statusLegend: Record<AuthorshipStatus, string>
+  sourceTypeLegend: Record<SourceType, string>
+}
+
 type AuthorFile = {
+  schemaVersion: string
+  statusLegend: Record<AuthorshipStatus, string>
+  sourceTypeLegend: Record<SourceType, string>
   books: BookAuthorRecord[]
   authors: AuthorProfile[]
+  i18n?: Partial<Record<Exclude<Language, 'en'>, LegendI18n>>
 }
 
 // The source list calls this book Song of Songs. The reader calls it Song of Solomon.
@@ -60,17 +88,18 @@ const BOOK_NAME_ALIAS: Record<string, string> = {
   'Song of Solomon': 'Song of Songs',
 }
 
-const ANON_NAMED = /^Anonymous\s*\(traditionally\s+([^)]+)\)\s*$/i
-const ANON = /^Anonymous\b/i
-const DISPUTED = /^Disputed:\s*(.+)$/i
-const TRADITIONALLY_EMPTY = /\s*\(traditionally\)/gi
-const TRADITIONALLY_NAMED = /\s*\(traditionally\s+[^)]+\)/gi
-const OR_ANONYMOUS = /\s*\(or anonymous[\s\S]*$/i
+const ANON_NAMED = /^(?:Anonymous|Anónimo|Anônimo)\s*\((?:traditionally|tradicionalmente)\s+([^)]+)\)\s*$/i
+const ANON = /^(?:Anonymous|Anónimo|Anônimo)\b/i
+const DISPUTED = /^(?:Disputed|Discutido):\s*(.+)$/i
+const TRADITIONALLY_EMPTY = /\s*\((?:traditionally|tradicionalmente)\)/gi
+const TRADITIONALLY_NAMED = /\s*\((?:traditionally|tradicionalmente)\s+[^)]+\)/gi
+const OR_ANONYMOUS = /\s*\((?:or anonymous|o anónimo|ou anônimo)[\s\S]*$/i
+const OR_SPLIT = /\s+(?:or|ou|o)\s+/i
 
 const data = raw as AuthorFile
 
 function tidy(value: string): string {
-  return value.replace(/^['"\s]+|['"\s]+$/g, '').replace(/\s+/g, ' ').trim()
+  return value.replace(/^[«»'"\s]+|[«»'"\s]+$/g, '').replace(/\s+/g, ' ').trim()
 }
 
 /** Chip copy stays short. The sheet keeps the fuller attribution. */
@@ -86,16 +115,16 @@ export function traditionalName(author: string): string | null {
   if (ANON.test(trimmed)) return null
   const disputed = trimmed.match(DISPUTED)
   if (disputed) {
-    const head = disputed[1].split(/\s+or\s+/i)[0] ?? ''
+    const head = disputed[1].split(OR_SPLIT)[0] ?? ''
     return tidy(head) || null
   }
   const stripped = tidy(trimmed.replace(TRADITIONALLY_EMPTY, '').replace(TRADITIONALLY_NAMED, '').replace(OR_ANONYMOUS, ''))
   return stripped || null
 }
 
-export function attribution(record: BookAuthorRecord): Attribution {
-  const name = traditionalName(record.author)
-  if (record.authorshipStatus === 'anonymous') {
+export function attributionFrom(author: string, status: AuthorshipStatus): Attribution {
+  const name = traditionalName(author)
+  if (status === 'anonymous') {
     return {
       chipName: null,
       headingName: name ?? '',
@@ -105,10 +134,68 @@ export function attribution(record: BookAuthorRecord): Attribution {
   }
   return {
     chipName: name ? shortChipName(name) : null,
-    headingName: name ?? record.author,
-    hedge: record.authorshipStatus === 'disputed',
+    headingName: name ?? author,
+    hedge: status === 'disputed',
     unknown: false,
   }
+}
+
+export function attribution(record: BookAuthorRecord): Attribution {
+  return attributionFrom(record.author, record.authorshipStatus)
+}
+
+function pickText(language: Language, english: string, translated?: string): string {
+  if (language === 'en') return english
+  const value = translated?.trim()
+  return value || english
+}
+
+function pickList(language: Language, english: readonly string[], translated?: readonly string[]): string[] {
+  if (language === 'en' || !translated || translated.length === 0) return [...english]
+  return english.map((item, index) => translated[index]?.trim() || item)
+}
+
+export function bookCopy(record: BookAuthorRecord, language: Language): BookText {
+  const translated = language === 'en' ? undefined : record.i18n?.[language]
+  return {
+    bookName: pickText(language, record.book, translated?.bookName),
+    author: pickText(language, record.author, translated?.author),
+    era: pickText(language, record.era, translated?.era),
+    note: pickText(language, record.note, translated?.note),
+    occupation: pickText(language, record.occupation, translated?.occupation),
+    sourceNote: pickText(language, record.sourceNote, translated?.sourceNote),
+    audience: pickText(language, record.audience, translated?.audience),
+    purpose: pickText(language, record.purpose, translated?.purpose),
+    placeWritten: pickText(language, record.placeWritten, translated?.placeWritten),
+    canonConnections: pickText(language, record.canonConnections, translated?.canonConnections),
+    alternativeTheories: pickList(language, record.alternativeTheories, translated?.alternativeTheories),
+  }
+}
+
+export function profileCopy(profile: AuthorProfile, language: Language): ProfileText {
+  const translated = language === 'en' ? undefined : profile.i18n?.[language]
+  return {
+    name: pickText(language, profile.name, translated?.name),
+    era: pickText(language, profile.era, translated?.era),
+    background: pickText(language, profile.background, translated?.background),
+    role: pickText(language, profile.role, translated?.role),
+    keyEvents: pickText(language, profile.keyEvents, translated?.keyEvents),
+    authorshipNote: pickText(language, profile.authorshipNote, translated?.authorshipNote),
+  }
+}
+
+export function statusLegend(status: AuthorshipStatus, language: Language): string {
+  const translated = language === 'en' ? undefined : data.i18n?.[language]?.statusLegend?.[status]
+  return pickText(language, data.statusLegend[status], translated)
+}
+
+export function sourceLegend(source: SourceType, language: Language): string {
+  const translated = language === 'en' ? undefined : data.i18n?.[language]?.sourceTypeLegend?.[source]
+  return pickText(language, data.sourceTypeLegend[source], translated)
+}
+
+export function authorDataVersion(): string {
+  return data.schemaVersion
 }
 
 /** Book note, plus the author note when it says something the book note does not. */
@@ -170,6 +257,7 @@ export function bookIndexSet(authorId: string): ReadonlySet<number> {
 
 export function authorsForVerses(
   verses: readonly { passage?: { bookIndex: number } | undefined }[],
+  language: Language = 'en',
 ): AuthorChoice[] {
   const firstBook = new Map<string, number>()
   for (const verse of verses) {
@@ -184,7 +272,7 @@ export function authorsForVerses(
   for (const [id] of [...firstBook.entries()].sort((left, right) => left[1] - right[1])) {
     const profile = profiles.get(id)
     if (!profile) continue
-    choices.push({ id, name: profileLabel(profile.name) })
+    choices.push({ id, name: profileLabel(profileCopy(profile, language).name) })
   }
   return choices
 }

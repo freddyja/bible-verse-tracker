@@ -1,15 +1,15 @@
 import { useState } from 'react'
-import { attribution, bookAuthorByIndex } from '../data/bookAuthors'
+import { attributionFrom, bookAuthorByIndex, bookCopy } from '../data/bookAuthors'
 import { useLanguage } from '../i18n/useLanguage'
 import { BookAuthorSheet } from './BookAuthorSheet'
 
 /** Short author line for the Study “Then” section. The long introduction stays separate. */
 export function BookAuthorLead({ bookIndex }: { bookIndex: number }) {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const entry = bookAuthorByIndex(bookIndex)
   if (!entry) return null
-  const attr = attribution(entry.record)
+  const attr = attributionFrom(bookCopy(entry.record, language).author, entry.record.authorshipStatus)
   const line = attr.chipName ? t('authorAttributed', { name: attr.chipName }) : t('authorUnknown')
 
   return (
