@@ -499,6 +499,24 @@ const en = {
   dictateMicDenied:
     'The microphone couldn’t be used. Allow microphone access to dictate, or type instead. The voice-note recorder still works.',
   dictateFailed: 'Dictation didn’t start. Try again. The voice-note recorder still works.',
+  aboutThisBook: 'About this book',
+  aboutBookNamed: 'About {name}',
+  authorUnknown: 'Author unknown',
+  authorAttributed: 'Traditionally attributed to {name}',
+  authorEra: 'Era',
+  authorBackground: 'Background',
+  authorRole: 'Role',
+  authorKeyEvents: 'Key events',
+  authorOtherBooks: 'Other books by this author',
+  authorOnlyBook: 'This is the only book linked with this author.',
+  authorScholarly: 'Scholarly views',
+  showAuthorInfo: 'Show author info',
+  showAuthorInfoHelp: 'Shows a short author line on saved verses.',
+  filterByAuthor: 'Filter by author',
+  emptyAuthor: 'No saved verses by {author} yet.',
+  emptySearchAuthor: 'Nothing by {author} matches “{query}”.',
+  emptyCategoryAuthor: 'No verses in {category} by {author} yet.',
+  emptySearchCategoryAuthor: 'Nothing in {category} by {author} matches “{query}”.',
 } as const
 
 export type MessageKey = keyof typeof en
@@ -1003,6 +1021,24 @@ const es: Record<MessageKey, string> = {
   dictateMicDenied:
     'No se pudo usar el micrófono. Permite el micrófono para dictar, o escribe. La grabadora de la nota de voz sigue funcionando.',
   dictateFailed: 'No se pudo dictar. Inténtalo de nuevo. La grabadora de la nota de voz sigue funcionando.',
+  aboutThisBook: 'Sobre este libro',
+  aboutBookNamed: 'Sobre {name}',
+  authorUnknown: 'Autor desconocido',
+  authorAttributed: 'Atribuido tradicionalmente a {name}',
+  authorEra: 'Época',
+  authorBackground: 'Trasfondo',
+  authorRole: 'Oficio',
+  authorKeyEvents: 'Momentos',
+  authorOtherBooks: 'Otros libros de este autor',
+  authorOnlyBook: 'Este es el único libro ligado a este autor.',
+  authorScholarly: 'Miradas académicas',
+  showAuthorInfo: 'Mostrar datos del autor',
+  showAuthorInfoHelp: 'Muestra una línea breve del autor en los versículos guardados.',
+  filterByAuthor: 'Filtrar por autor',
+  emptyAuthor: 'Todavía no hay versículos guardados de {author}.',
+  emptySearchAuthor: 'Nada de {author} coincide con “{query}”.',
+  emptyCategoryAuthor: 'No hay versículos en {category} de {author}.',
+  emptySearchCategoryAuthor: 'Nada en {category} de {author} coincide con “{query}”.',
 }
 
 const pt: Record<MessageKey, string> = {
@@ -1507,6 +1543,24 @@ const pt: Record<MessageKey, string> = {
   dictateMicDenied:
     'Não foi possível usar o microfone. Permita o microfone para ditar, ou escreva. O gravador da nota de voz continua funcionando.',
   dictateFailed: 'Não foi possível ditar. Tente de novo. O gravador da nota de voz continua funcionando.',
+  aboutThisBook: 'Sobre este livro',
+  aboutBookNamed: 'Sobre {name}',
+  authorUnknown: 'Autor desconhecido',
+  authorAttributed: 'Atribuído tradicionalmente a {name}',
+  authorEra: 'Época',
+  authorBackground: 'Contexto',
+  authorRole: 'Ofício',
+  authorKeyEvents: 'Acontecimentos',
+  authorOtherBooks: 'Outros livros deste autor',
+  authorOnlyBook: 'Este é o único livro ligado a este autor.',
+  authorScholarly: 'Olhares acadêmicos',
+  showAuthorInfo: 'Mostrar dados do autor',
+  showAuthorInfoHelp: 'Mostra uma linha breve do autor nos versículos salvos.',
+  filterByAuthor: 'Filtrar por autor',
+  emptyAuthor: 'Ainda não há versículos salvos de {author}.',
+  emptySearchAuthor: 'Nada de {author} corresponde a “{query}”.',
+  emptyCategoryAuthor: 'Nenhum versículo em {category} de {author}.',
+  emptySearchCategoryAuthor: 'Nada em {category} de {author} corresponde a “{query}”.',
 }
 
 export const messages: Record<Language, Record<MessageKey, string>> = { en, es, pt }

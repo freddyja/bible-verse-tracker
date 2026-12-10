@@ -1,7 +1,7 @@
 {
   "name": "bible-verse-tracker",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,6 +12,7 @@
     "check:meaning": "node --experimental-strip-types scripts/check-meaning.mjs",
     "check:lexicon": "node --experimental-strip-types scripts/check-lexicon.mjs",
     "check:study": "node --experimental-strip-types scripts/check-study.mjs",
+    "check:authors": "npx --yes vite-node scripts/check-authors.ts",
     "build:parallels": "node scripts/build-parallels.mjs",
     "build:topics": "node scripts/build-topics.mjs",
     "check:topics": "node --experimental-strip-types scripts/check-topics.mjs",

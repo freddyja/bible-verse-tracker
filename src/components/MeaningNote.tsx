@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useLanguage } from '../i18n/useLanguage'
 import { useStudyLayers } from '../scripture/useStudyLayers'
 import { parseReference } from '../scripture/passages'
+import { BookAuthorLead } from './BookAuthorLead'
 import { StudyKeep, type ShelfKeep } from './ShelfSave'
 
 type MeaningBodyProps = {
@@ -81,12 +82,17 @@ export function MeaningBody({ bookIndex, chapter, verse }: MeaningBodyProps) {
         ) : null}
       </StudySection>
       <StudySection title={t('studyThen')} empty={t('studyThenEmpty')} source={t('studyThenSource')}>
-        {study.thenNote ? (
-          <>
-            <p className="meaning-range">{t('studyBookNote')}</p>
-            <NoteParagraphs text={study.thenNote} />
-          </>
-        ) : null}
+        <>
+          <BookAuthorLead bookIndex={bookIndex} />
+          {study.thenNote ? (
+            <>
+              <p className="meaning-range">{t('studyBookNote')}</p>
+              <NoteParagraphs text={study.thenNote} />
+            </>
+          ) : (
+            <p className="field-note">{t('studyThenEmpty')}</p>
+          )}
+        </>
       </StudySection>
       <StudySection title={t('studyToday')} empty={t('studyTodayEmpty')} source={todaySource}>
         {study.todayNote ? <NoteParagraphs text={study.todayNote} /> : null}

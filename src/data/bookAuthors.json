@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": "1.0",
+  "generated": "2026-12-10",
+  "language": "en",
+  "statusLegend": {
+    "traditional": "Long-standing attribution to a named author, not among the most sharply contested cases; scholarly notes may still mention editing.",
+    "disputed": "The book names or tradition names an author, but many modern scholars question it.",
+    "anonymous": "The book names no author, and tradition offers only suggestions."
+  },
+  "books": [
+    {
+      "book": "Genesis",
+      "testament": "Old Testament",
+      "author": "Moses (traditionally)",
+      "authorId": "moses",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally the time of Moses (c. 15th–13th century BC); final form c. 6th–5th century BC",
+      "note": "Jewish tradition (Talmud, Bava Batra 14b) and Christian tradition credit Moses; modern scholarship generally sees the Torah as a composite of several sources edited over centuries, reaching its final form in the post-exilic period."
+    },
+    {
+      "book": "Exodus",
+      "testament": "Old Testament",
+      "author": "Moses (traditionally)",
+      "authorId": "moses",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally the time of Moses (c. 15th–13th century BC); final form c. 6th–5th century BC",
+      "note": "Jewish tradition (Talmud, Bava Batra 14b) and Christian tradition credit Moses; modern scholarship generally sees the Torah as a composite of several sources edited over centuries, reaching its final form in the post-exilic period."
+    },
+    {
+      "book": "Leviticus",
+      "testament": "Old Testament",
+      "author": "Moses (traditionally)",
+      "authorId": "moses",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally the time of Moses (c. 15th–13th century BC); final form c. 6th–5th century BC",
+      "note": "Traditionally Moses; scholars assign Leviticus almost entirely to the Priestly source, dated to the exilic or post-exilic period."
+    },
+    {
+      "book": "Numbers",
+      "testament": "Old Testament",
+      "author": "Moses (traditionally)",
+      "authorId": "moses",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally the time of Moses (c. 15th–13th century BC); final form c. 6th–5th century BC",
+      "note": "Jewish tradition (Talmud, Bava Batra 14b) and Christian tradition credit Moses; modern scholarship generally sees the Torah as a composite of several sources edited over centuries, reaching its final form in the post-exilic period."
+    },
+    {
+      "book": "Deuteronomy",
+      "testament": "Old Testament",
+      "author": "Moses (traditionally)",
+      "authorId": "moses",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally the time of Moses (c. 15th–13th century BC); final form c. 6th–5th century BC",
+      "note": "Moses is the speaker of its sermons, and Deuteronomy 31:9 says Moses wrote 'this law'; the closing chapter records his death. Scholars link its core (chs. 5–26) to Josiah's reign (late 7th century BC) and later expansions."
+    },
+    {
+      "book": "Joshua",
+      "testament": "Old Testament",
+      "author": "Joshua (traditionally)",
+      "authorId": "joshua",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. late 14th–13th century BC; Deuteronomistic editions c. 7th–6th century BC",
+      "note": "Traditionally Joshua; scholars treat Joshua through Kings as the 'Deuteronomistic History', compiled in stages (first under Josiah, late 7th century BC; completed in the exile, 6th century BC). The book closes by recording Joshua's death (Josh. 24:29)."
+    },
+    {
+      "book": "Judges",
+      "testament": "Old Testament",
+      "author": "Samuel (traditionally)",
+      "authorId": "samuel",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. 11th century BC; Deuteronomistic editions c. 7th–6th century BC",
+      "note": "Traditionally the prophet Samuel; scholars treat Joshua through Kings as the 'Deuteronomistic History', compiled in stages (first under Josiah, late 7th century BC; completed in the exile, 6th century BC)."
+    },
+    {
+      "book": "Ruth",
+      "testament": "Old Testament",
+      "author": "Samuel (traditionally)",
+      "authorId": "samuel",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. 11th century BC; scholars commonly date it to the Persian period (c. 6th–4th century BC)",
+      "note": "Jewish tradition (Bava Batra 15a) credits Samuel; the book is anonymous and is commonly dated by scholars to the Persian period."
+    },
+    {
+      "book": "1 Samuel",
+      "testament": "Old Testament",
+      "author": "Samuel, with Nathan and Gad (traditionally)",
+      "authorId": "samuel",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. 11th–10th century BC; Deuteronomistic editions c. 7th–6th century BC",
+      "note": "Tradition links the book to Samuel, Nathan and Gad (1 Chr. 29:29); scholars place it in the Deuteronomistic History."
+    },
+    {
+      "book": "2 Samuel",
+      "testament": "Old Testament",
+      "author": "Samuel, with Nathan and Gad (traditionally)",
+      "authorId": "samuel",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. 11th–10th century BC; Deuteronomistic editions c. 7th–6th century BC",
+      "note": "Tradition links the book to Samuel, Nathan and Gad (1 Chr. 29:29); scholars place it in the Deuteronomistic History."
+    },
+    {
+      "book": "1 Kings",
+      "testament": "Old Testament",
+      "author": "Jeremiah (traditionally)",
+      "authorId": "jeremiah",
+      "authorshipStatus": "traditional",
+      "era": "Events c. 970–560 BC; traditionally compiled c. 6th century BC",
+      "note": "Jewish tradition (Bava Batra 15a) credits Jeremiah; scholars place Kings in the Deuteronomistic History."
+    },
+    {
+      "book": "2 Kings",
+      "testament": "Old Testament",
+      "author": "Jeremiah (traditionally)",
+      "authorId": "jeremiah",
+      "authorshipStatus": "traditional",
+      "era": "Events c. 970–560 BC; traditionally compiled c. 6th century BC",
+      "note": "Jewish tradition (Bava Batra 15a) credits Jeremiah; scholars place Kings in the Deuteronomistic History."
+    },
+    {
+      "book": "1 Chronicles",
+      "testament": "Old Testament",
+      "author": "Ezra (traditionally)",
+      "authorId": "ezra",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. 5th century BC; scholars c. 400–250 BC (probably 350–300 BC)",
+      "note": "Jewish tradition credits Ezra; scholars speak of an anonymous 'Chronicler' and date the work to the Persian or early Hellenistic period."
+    },
+    {
+      "book": "2 Chronicles",
+      "testament": "Old Testament",
+      "author": "Ezra (traditionally)",
+      "authorId": "ezra",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. 5th century BC; scholars c. 400–250 BC (probably 350–300 BC)",
+      "note": "Jewish tradition credits Ezra; scholars speak of an anonymous 'Chronicler' and date the work to the Persian or early Hellenistic period."
+    },
+    {
+      "book": "Ezra",
+      "testament": "Old Testament",
+      "author": "Ezra (traditionally)",
+      "authorId": "ezra",
+      "authorshipStatus": "traditional",
+      "era": "c. 5th–4th century BC",
+      "note": "Jewish tradition credits Ezra, a priest and scribe, and the book includes a first-person 'Ezra memoir'; originally one work with Nehemiah, which scholars date to the Persian or early Hellenistic period."
+    },
+    {
+      "book": "Nehemiah",
+      "testament": "Old Testament",
+      "author": "Nehemiah (traditionally), with Ezra",
+      "authorId": "nehemiah",
+      "authorshipStatus": "traditional",
+      "era": "c. 5th–4th century BC",
+      "note": "Built around Nehemiah's first-person memoir; Jewish tradition links the combined Ezra–Nehemiah to Ezra, which scholars date to the Persian or early Hellenistic period."
+    },
+    {
+      "book": "Esther",
+      "testament": "Old Testament",
+      "author": "Anonymous (traditionally Mordecai)",
+      "authorId": "anonymous-ot",
+      "authorshipStatus": "anonymous",
+      "era": "Traditionally c. 5th–4th century BC; scholars c. 4th–3rd century BC",
+      "note": "The book names no author. Jewish tradition (Bava Batra 15a) credits the Men of the Great Assembly; Mordecai is a common traditional suggestion. Scholars date it to the Persian or Hellenistic period."
+    },
+    {
+      "book": "Job",
+      "testament": "Old Testament",
+      "author": "Anonymous (traditionally Moses)",
+      "authorId": "anonymous-ot",
+      "authorshipStatus": "anonymous",
+      "era": "Unknown; scholars generally c. 6th–4th century BC",
+      "note": "The book names no author. Jewish tradition (Bava Batra 15a) credits Moses; scholars generally date it between the 6th and 4th centuries BC."
+    },
+    {
+      "book": "Psalms",
+      "testament": "Old Testament",
+      "author": "David and other psalmists (Asaph, sons of Korah, Solomon, Moses, and others)",
+      "authorId": "david-psalmists",
+      "authorshipStatus": "traditional",
+      "era": "Collected over centuries, c. 10th–3rd century BC",
+      "note": "73 psalm headings name David; others name Asaph, the sons of Korah, Solomon, Moses and others. The collection was shaped in the post-exilic period; scholars see many authors and dates."
+    },
+    {
+      "book": "Proverbs",
+      "testament": "Old Testament",
+      "author": "Solomon (traditionally), with sayings of Agur and Lemuel",
+      "authorId": "solomon",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. 10th century BC; a 'collection of collections' spanning centuries",
+      "note": "Proverbs 1:1 and 10:1 tie the book to Solomon, and 25:1 credits Hezekiah's men with collecting sayings; chapters 30–31 name Agur and Lemuel. Scholars see a collection of collections that is hard to date."
+    },
+    {
+      "book": "Ecclesiastes",
+      "testament": "Old Testament",
+      "author": "Solomon (traditionally)",
+      "authorId": "solomon",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally c. 10th century BC; scholars c. 450–180 BC",
+      "note": "The 'Teacher' (Qoheleth) is traditionally identified as Solomon; Persian loanwords and later Hebrew lead most scholars to a post-exilic date."
+    },
+    {
+      "book": "Song of Songs",
+      "testament": "Old Testament",
+      "author": "Solomon (traditionally)",
+      "authorId": "solomon",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally c. 10th century BC; scholars any time after the 6th century BC",
+      "note": "Song 1:1 links it to Solomon; later Hebrew and possible Aramaic or Persian influence lead most scholars to a post-exilic date."
+    },
+    {
+      "book": "Isaiah",
+      "testament": "Old Testament",
+      "author": "Isaiah son of Amoz (traditionally)",
+      "authorId": "isaiah",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally c. 740–700 BC; scholars see layers from the 8th to the 5th century BC",
+      "note": "Isaiah 1:1 names Isaiah son of Amoz. Scholars commonly divide the book into First Isaiah (chs. 1–39, 8th century), Second Isaiah (chs. 40–55, exile) and Third Isaiah (chs. 56–66, after the exile)."
+    },
+    {
+      "book": "Jeremiah",
+      "testament": "Old Testament",
+      "author": "Jeremiah, dictated to the scribe Baruch",
+      "authorId": "jeremiah",
+      "authorshipStatus": "traditional",
+      "era": "c. late 7th–early 6th century BC",
+      "note": "Jeremiah 36 describes Jeremiah dictating to Baruch. The book exists in a shorter Greek and a longer Hebrew version, which suggests later editing."
+    },
+    {
+      "book": "Lamentations",
+      "testament": "Old Testament",
+      "author": "Jeremiah (traditionally)",
+      "authorId": "jeremiah",
+      "authorshipStatus": "traditional",
+      "era": "c. 586 BC and after",
+      "note": "Jewish and Christian tradition credits Jeremiah; the book is anonymous, and scholars generally link it to the fall of Jerusalem in 586 BC."
+    },
+    {
+      "book": "Ezekiel",
+      "testament": "Old Testament",
+      "author": "Ezekiel son of Buzi",
+      "authorId": "ezekiel",
+      "authorshipStatus": "traditional",
+      "era": "c. 593–571 BC",
+      "note": "The book presents itself as the visions of Ezekiel, a priest exiled in Babylon. Scholars think it reflects much of the historical Ezekiel, with additions by later followers."
+    },
+    {
+      "book": "Daniel",
+      "testament": "Old Testament",
+      "author": "Daniel (traditionally)",
+      "authorId": "daniel",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally 6th century BC; scholars c. 168–164 BC",
+      "note": "Traditionally the 6th-century exile Daniel. Scholars date the final book to the Maccabean crisis (c. 168–164 BC) because of its detailed picture of events in the 2nd century BC."
+    },
+    {
+      "book": "Hosea",
+      "testament": "Old Testament",
+      "author": "Hosea son of Beeri",
+      "authorId": "hosea",
+      "authorshipStatus": "traditional",
+      "era": "c. 750–720 BC",
+      "note": "Hosea 1:1 names Hosea, who prophesied in the northern kingdom. Scholars date the core to the second half of the 8th century BC, with later expansion."
+    },
+    {
+      "book": "Joel",
+      "testament": "Old Testament",
+      "author": "Joel son of Pethuel",
+      "authorId": "joel",
+      "authorshipStatus": "traditional",
+      "era": "Uncertain; traditionally early, scholars often c. 5th–4th century BC",
+      "note": "Joel 1:1 names Joel son of Pethuel; the book gives no date. Scholars often place it in the late Persian or Hellenistic period."
+    },
+    {
+      "book": "Amos",
+      "testament": "Old Testament",
+      "author": "Amos of Tekoa",
+      "authorId": "amos",
+      "authorshipStatus": "traditional",
+      "era": "c. 760–750 BC",
+      "note": "Amos 1:1 names Amos, a shepherd and fig-tree farmer from Tekoa in Judah. Scholars date the earliest layer to the first half of the 8th century BC."
+    },
+    {
+      "book": "Obadiah",
+      "testament": "Old Testament",
+      "author": "Obadiah",
+      "authorId": "obadiah",
+      "authorshipStatus": "traditional",
+      "era": "c. 6th century BC",
+      "note": "Obadiah 1:1 names Obadiah; the book gives no date. Scholars place its core around the fall of Jerusalem in 586 BC."
+    },
+    {
+      "book": "Jonah",
+      "testament": "Old Testament",
+      "author": "Anonymous (about Jonah son of Amittai)",
+      "authorId": "anonymous-ot",
+      "authorshipStatus": "anonymous",
+      "era": "Uncertain; scholars Persian or Hellenistic period, no later than the 2nd century BC",
+      "note": "The book is a story about the prophet Jonah (cf. 2 Kings 14:25) and names no author. Scholars regard it as a later narrative."
+    },
+    {
+      "book": "Micah",
+      "testament": "Old Testament",
+      "author": "Micah of Moresheth",
+      "authorId": "micah",
+      "authorshipStatus": "traditional",
+      "era": "c. 750–700 BC",
+      "note": "Micah 1:1 names Micah of Moresheth, who prophesied in Judah. Scholars date chapters 1–3 to the late 8th century BC."
+    },
+    {
+      "book": "Nahum",
+      "testament": "Old Testament",
+      "author": "Nahum the Elkoshite",
+      "authorId": "nahum",
+      "authorshipStatus": "traditional",
+      "era": "c. 663–612 BC",
+      "note": "Nahum 1:1 names Nahum the Elkoshite. It assumes the fall of Thebes (663 BC) and announces the fall of Nineveh (612 BC)."
+    },
+    {
+      "book": "Habakkuk",
+      "testament": "Old Testament",
+      "author": "Habakkuk",
+      "authorId": "habakkuk",
+      "authorshipStatus": "traditional",
+      "era": "c. late 7th century BC",
+      "note": "Habakkuk 1:1 names Habakkuk. Scholars often date it shortly before the Babylonian rise, around 605 BC."
+    },
+    {
+      "book": "Zephaniah",
+      "testament": "Old Testament",
+      "author": "Zephaniah son of Cushi",
+      "authorId": "zephaniah",
+      "authorshipStatus": "traditional",
+      "era": "c. 640–609 BC (reign of Josiah)",
+      "note": "Zephaniah 1:1 names Zephaniah and dates him to the reign of Josiah."
+    },
+    {
+      "book": "Haggai",
+      "testament": "Old Testament",
+      "author": "Haggai",
+      "authorId": "haggai",
+      "authorshipStatus": "traditional",
+      "era": "520 BC",
+      "note": "Haggai 1:1 dates his messages to the second year of the Persian king Darius (520 BC), urging the rebuilding of the temple."
+    },
+    {
+      "book": "Zechariah",
+      "testament": "Old Testament",
+      "author": "Zechariah son of Berechiah",
+      "authorId": "zechariah",
+      "authorshipStatus": "traditional",
+      "era": "c. 520–518 BC (chs. 1–8); chs. 9–14 later, c. 5th–3rd century BC",
+      "note": "Zechariah 1:1 names Zechariah and dates him with Haggai. Scholars often see chapters 9–14 as later additions."
+    },
+    {
+      "book": "Malachi",
+      "testament": "Old Testament",
+      "author": "Malachi (or anonymous; 'Malachi' may mean 'my messenger')",
+      "authorId": "malachi",
+      "authorshipStatus": "traditional",
+      "era": "c. 5th century BC",
+      "note": "Malachi 1:1 names Malachi, which may be a title ('my messenger'). Scholars place it in the 5th century BC, near the time of Ezra and Nehemiah."
+    },
+    {
+      "book": "Matthew",
+      "testament": "New Testament",
+      "author": "Matthew the apostle (traditionally)",
+      "authorId": "matthew",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. AD 50–60; scholars c. AD 80–90",
+      "note": "The Gospel does not name its author. From the 2nd century the church tied it to Matthew the tax collector (Papias). Scholars generally date it after AD 70 and see it using Mark."
+    },
+    {
+      "book": "Mark",
+      "testament": "New Testament",
+      "author": "John Mark (traditionally)",
+      "authorId": "mark",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. AD 50–60; scholars c. AD 65–73",
+      "note": "The Gospel does not name its author. Papias (early 2nd century) said Mark wrote down Peter's preaching. It is widely seen as the earliest Gospel."
+    },
+    {
+      "book": "Luke",
+      "testament": "New Testament",
+      "author": "Luke the physician (traditionally)",
+      "authorId": "luke",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. AD 60; scholars c. AD 80–90",
+      "note": "The Gospel does not name its author; its preface (Luke 1:1–4) addresses Theophilus. Early church tradition (from the late 2nd century) names Luke, Paul's companion and a physician (Col. 4:14)."
+    },
+    {
+      "book": "John",
+      "testament": "New Testament",
+      "author": "John the apostle (traditionally)",
+      "authorId": "john",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. AD 90; scholars c. AD 90–100",
+      "note": "The Gospel refers to a 'disciple whom Jesus loved' (John 21:24) without naming him; tradition from the late 2nd century identifies him as John son of Zebedee. Scholars often speak of a 'Johannine community'."
+    },
+    {
+      "book": "Acts",
+      "testament": "New Testament",
+      "author": "Luke (traditionally)",
+      "authorId": "luke",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. AD 62–65; scholars c. AD 80–90",
+      "note": "A sequel to Luke, also addressed to Theophilus. Its 'we' passages suggest a companion of Paul; scholars date it to the late 1st century."
+    },
+    {
+      "book": "Romans",
+      "testament": "New Testament",
+      "author": "Paul",
+      "authorId": "paul",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 57–58",
+      "note": "Paul names himself as sender, and scholars broadly agree he wrote it."
+    },
+    {
+      "book": "1 Corinthians",
+      "testament": "New Testament",
+      "author": "Paul",
+      "authorId": "paul",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 53–57",
+      "note": "Paul names himself as sender, and scholars broadly agree he wrote it."
+    },
+    {
+      "book": "2 Corinthians",
+      "testament": "New Testament",
+      "author": "Paul",
+      "authorId": "paul",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 55–58",
+      "note": "Paul names himself as sender, and scholars broadly agree he wrote it."
+    },
+    {
+      "book": "Galatians",
+      "testament": "New Testament",
+      "author": "Paul",
+      "authorId": "paul",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 48–55",
+      "note": "Paul names himself as sender, and scholars broadly agree he wrote it."
+    },
+    {
+      "book": "Philippians",
+      "testament": "New Testament",
+      "author": "Paul",
+      "authorId": "paul",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 54–62",
+      "note": "Paul names himself as sender, and scholars broadly agree he wrote it."
+    },
+    {
+      "book": "1 Thessalonians",
+      "testament": "New Testament",
+      "author": "Paul",
+      "authorId": "paul",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 51",
+      "note": "Paul names himself as sender, and scholars broadly agree he wrote it."
+    },
+    {
+      "book": "Philemon",
+      "testament": "New Testament",
+      "author": "Paul",
+      "authorId": "paul",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 54–62",
+      "note": "Paul names himself as sender, and scholars broadly agree he wrote it."
+    },
+    {
+      "book": "Ephesians",
+      "testament": "New Testament",
+      "author": "Disputed: Paul or a later follower",
+      "authorId": "paul",
+      "authorshipStatus": "disputed",
+      "era": "c. AD 60–62, or c. AD 80–90",
+      "note": "Ephesians names Paul as sender; scholars are divided, and many think a later follower of Paul wrote it."
+    },
+    {
+      "book": "Colossians",
+      "testament": "New Testament",
+      "author": "Disputed: Paul or a later follower",
+      "authorId": "paul",
+      "authorshipStatus": "disputed",
+      "era": "c. AD 60–62, or after AD 70",
+      "note": "Colossians names Paul and Timothy as senders; scholars are divided between Paul and a later follower."
+    },
+    {
+      "book": "2 Thessalonians",
+      "testament": "New Testament",
+      "author": "Disputed: Paul or a later follower",
+      "authorId": "paul",
+      "authorshipStatus": "disputed",
+      "era": "c. AD 51, or after AD 70",
+      "note": "2 Thessalonians names Paul, Silvanus and Timothy; some scholars see differences in style and teaching from 1 Thessalonians and suggest a later writer."
+    },
+    {
+      "book": "1 Timothy",
+      "testament": "New Testament",
+      "author": "Disputed: Paul or a later follower",
+      "authorId": "paul",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally c. AD 62–67; scholars often c. AD 100",
+      "note": "The letter names Paul as sender. Many scholars point to differences in vocabulary and church organization from Paul's undisputed letters and suggest a later follower, perhaps c. AD 100."
+    },
+    {
+      "book": "2 Timothy",
+      "testament": "New Testament",
+      "author": "Disputed: Paul or a later follower",
+      "authorId": "paul",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally c. AD 62–67; scholars often c. AD 100",
+      "note": "The letter names Paul as sender. Many scholars point to differences in vocabulary and church organization from Paul's undisputed letters and suggest a later follower, perhaps c. AD 100."
+    },
+    {
+      "book": "Titus",
+      "testament": "New Testament",
+      "author": "Disputed: Paul or a later follower",
+      "authorId": "paul",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally c. AD 62–67; scholars often c. AD 100",
+      "note": "The letter names Paul as sender. Many scholars point to differences in vocabulary and church organization from Paul's undisputed letters and suggest a later follower, perhaps c. AD 100."
+    },
+    {
+      "book": "Hebrews",
+      "testament": "New Testament",
+      "author": "Anonymous (traditionally Paul)",
+      "authorId": "anonymous-hebrews",
+      "authorshipStatus": "anonymous",
+      "era": "c. AD 60–90",
+      "note": "The letter names no author. Paul, Barnabas, Apollos, Luke and others have been suggested; Origen (3rd century) said only God knows. Nearly all modern scholars regard it as not by Paul."
+    },
+    {
+      "book": "James",
+      "testament": "New Testament",
+      "author": "James, brother of Jesus (traditionally)",
+      "authorId": "james",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. AD 45–49; scholars c. AD 65–85 or later",
+      "note": "James 1:1 names 'James, a servant of God', traditionally James the brother of Jesus and leader of the Jerusalem church. Some scholars think the polished Greek points to a later writer."
+    },
+    {
+      "book": "1 Peter",
+      "testament": "New Testament",
+      "author": "Peter the apostle (traditionally)",
+      "authorId": "peter",
+      "authorshipStatus": "traditional",
+      "era": "Traditionally c. AD 62–64; scholars c. AD 75–90",
+      "note": "1 Peter 1:1 names Peter, and 5:12 mentions Silvanus as a helper. Some scholars think it was written by a follower after Peter's death."
+    },
+    {
+      "book": "2 Peter",
+      "testament": "New Testament",
+      "author": "Disputed: Peter or a later writer",
+      "authorId": "peter",
+      "authorshipStatus": "disputed",
+      "era": "Traditionally c. AD 64–68; scholars often c. AD 110",
+      "note": "2 Peter 1:1 names Simeon Peter. Many scholars regard it as the latest New Testament book, written by a later author in Peter's name."
+    },
+    {
+      "book": "1 John",
+      "testament": "New Testament",
+      "author": "John (traditionally)",
+      "authorId": "john",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 90–110",
+      "note": "The letter names no author but shares language and themes with the Gospel of John. Tradition ties it to John the apostle; scholars often place it in the 'Johannine' circle."
+    },
+    {
+      "book": "2 John",
+      "testament": "New Testament",
+      "author": "'The elder' (traditionally John the apostle)",
+      "authorId": "john",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 90–110",
+      "note": "2 John opens with 'The elder' and gives no name. Tradition identifies the elder as John the apostle; some scholars distinguish 'John the elder'."
+    },
+    {
+      "book": "3 John",
+      "testament": "New Testament",
+      "author": "'The elder' (traditionally John the apostle)",
+      "authorId": "john",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 90–110",
+      "note": "3 John opens with 'The elder' and gives no name. Tradition identifies the elder as John the apostle; some scholars distinguish 'John the elder'."
+    },
+    {
+      "book": "Jude",
+      "testament": "New Testament",
+      "author": "Jude, brother of James (traditionally)",
+      "authorId": "jude",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 60–80",
+      "note": "Jude 1 names Jude, a servant of Jesus Christ and brother of James. Some scholars think the reference to 'the apostles' (v. 17) points to a later writer."
+    },
+    {
+      "book": "Revelation",
+      "testament": "New Testament",
+      "author": "John of Patmos (traditionally John the apostle)",
+      "authorId": "john",
+      "authorshipStatus": "traditional",
+      "era": "c. AD 95 (reign of Domitian)",
+      "note": "Revelation 1:1 and 1:9 name the author as John, on the island of Patmos. Tradition identifies him as John the apostle; from the 3rd century some (e.g., Dionysius of Alexandria) distinguished a separate 'John'."
+    }
+  ],
+  "authors": [
+    {
+      "id": "moses",
+      "name": "Moses",
+      "era": "Traditionally c. 15th–13th century BC (Late Bronze Age)",
+      "background": "A Hebrew born in Egypt during the Israelites' slavery, according to Exodus; raised in Pharaoh's household and later a shepherd in Midian.",
+      "role": "Leader of the Israelites out of Egypt, lawgiver and prophet; mediator of the covenant at Mount Sinai.",
+      "keyEvents": "Called by God at the burning bush; led the Exodus and the wilderness years; received the law at Sinai; died on Mount Nebo without entering the promised land (Deut. 34).",
+      "books": [
+        "Genesis",
+        "Exodus",
+        "Leviticus",
+        "Numbers",
+        "Deuteronomy"
+      ],
+      "authorshipNote": "Jewish tradition (Talmud, Bava Batra 14b) and Christian tradition credit Moses with the Torah, and Jewish tradition also with Job. The Torah itself mentions Moses writing parts of it and records his death. Modern scholarship generally sees the Torah as a composite work edited over centuries."
+    },
+    {
+      "id": "joshua",
+      "name": "Joshua son of Nun",
+      "era": "Traditionally c. late 14th–13th century BC",
+      "background": "An Ephraimite who served as Moses' aide (Exod. 24:13; Josh. 1:1).",
+      "role": "Military leader who succeeded Moses and led Israel into Canaan.",
+      "keyEvents": "Spied out Canaan; led the crossing of the Jordan and the conquest narratives; renewed the covenant at Shechem.",
+      "books": [
+        "Joshua"
+      ],
+      "authorshipNote": "Traditionally the author of Joshua. The book records his death (Josh. 24:29). Scholars place Joshua in the Deuteronomistic History, edited in the 7th–6th centuries BC."
+    },
+    {
+      "id": "samuel",
+      "name": "Samuel (with Nathan and Gad)",
+      "era": "c. 11th century BC",
+      "background": "A prophet and judge born to Hannah, raised at the sanctuary at Shiloh. Nathan and Gad were prophets at David's court (1 Chr. 29:29).",
+      "role": "Last of the judges; anointed Saul and David as kings.",
+      "keyEvents": "Called as a boy; led Israel against the Philistines; anointed Saul, then David.",
+      "books": [
+        "Judges",
+        "Ruth",
+        "1 Samuel",
+        "2 Samuel"
+      ],
+      "authorshipNote": "Jewish tradition (Bava Batra 15a) credits Samuel with Judges, Ruth and Samuel; 1 Chronicles 29:29 names the records of Samuel, Nathan and Gad. Scholars place Judges and Samuel in the Deuteronomistic History and often date Ruth to the Persian period."
+    },
+    {
+      "id": "jeremiah",
+      "name": "Jeremiah (with the scribe Baruch)",
+      "era": "c. 650–570 BC",
+      "background": "A priest from Anathoth, near Jerusalem, called as a young man.",
+      "role": "Prophet in Judah during its last decades and the Babylonian conquest.",
+      "keyEvents": "Prophesied under Josiah and the last kings of Judah; imprisoned; witnessed the fall of Jerusalem in 586 BC; later taken to Egypt.",
+      "books": [
+        "1 Kings",
+        "2 Kings",
+        "Jeremiah",
+        "Lamentations"
+      ],
+      "authorshipNote": "Jeremiah 36 describes Jeremiah dictating to Baruch. Jewish tradition credits Jeremiah with Jeremiah, Kings and Lamentations. Scholars see later editing in Jeremiah and place Kings in the Deuteronomistic History; Lamentations is anonymous."
+    },
+    {
+      "id": "ezra",
+      "name": "Ezra",
+      "era": "c. 5th century BC (Persian period)",
+      "background": "A priest and scribe 'skilled in the Law of Moses' (Ezra 7:6), who came from Babylon to Jerusalem.",
+      "role": "Scribe and religious reformer who taught the Law in Jerusalem.",
+      "keyEvents": "Led a group of returning exiles to Jerusalem; read and taught the Law; led reforms on intermarriage.",
+      "books": [
+        "1 Chronicles",
+        "2 Chronicles",
+        "Ezra"
+      ],
+      "authorshipNote": "Jewish tradition credits Ezra with Chronicles and Ezra–Nehemiah. Scholars speak of an anonymous 'Chronicler' and date Chronicles c. 400–250 BC; Ezra includes a first-person memoir."
+    },
+    {
+      "id": "nehemiah",
+      "name": "Nehemiah",
+      "era": "c. 5th century BC (Persian period)",
+      "background": "A Jewish official serving as cupbearer to the Persian king Artaxerxes.",
+      "role": "Governor of Judah who organized the rebuilding of Jerusalem's walls.",
+      "keyEvents": "Heard of Jerusalem's ruined walls; received the king's permission to rebuild; completed the walls despite opposition; carried out social and religious reforms.",
+      "books": [
+        "Nehemiah"
+      ],
+      "authorshipNote": "Much of Nehemiah is a first-person memoir. Originally one work with Ezra; scholars date Ezra–Nehemiah to the Persian or early Hellenistic period."
+    },
+    {
+      "id": "david-psalmists",
+      "name": "David and the other psalmists",
+      "era": "Psalms collected over centuries, c. 10th–3rd century BC",
+      "background": "David, traditionally Israel's second king and a musician (1 Sam. 16). Other headings name Asaph, the sons of Korah (temple singers), Solomon, Moses, Heman and Ethan.",
+      "role": "David: king and poet-musician. The others: temple singers and worship leaders.",
+      "keyEvents": "David: anointed by Samuel, defeated Goliath, united the kingdom, brought the ark to Jerusalem. The Psalter was gathered in stages and arranged in five books.",
+      "books": [
+        "Psalms"
+      ],
+      "authorshipNote": "73 psalm headings name David. Scholars see many authors and dates; the first two-thirds of the Psalter are mostly pre-exilic and the last third mostly post-exilic."
+    },
+    {
+      "id": "solomon",
+      "name": "Solomon",
+      "era": "Traditionally c. 10th century BC",
+      "background": "Son of David and Bathsheba, king of Israel, famed for wisdom (1 Kings 3–4).",
+      "role": "King; builder of the first temple in Jerusalem; patron of wisdom literature.",
+      "keyEvents": "Asked God for wisdom; built and dedicated the temple; hosted the Queen of Sheba; the kingdom split after his death.",
+      "books": [
+        "Proverbs",
+        "Ecclesiastes",
+        "Song of Songs"
+      ],
+      "authorshipNote": "Traditionally linked to Proverbs, Ecclesiastes and Song of Songs. Proverbs also includes sayings of Agur and Lemuel and a collection by Hezekiah's men. For Ecclesiastes and Song of Songs, most scholars favor a post-exilic date based on language."
+    },
+    {
+      "id": "isaiah",
+      "name": "Isaiah son of Amoz",
+      "era": "c. 740–700 BC",
+      "background": "A prophet in Jerusalem, possibly of high social standing; married to a prophetess.",
+      "role": "Prophet in Judah during the Assyrian crisis.",
+      "keyEvents": "Called in a temple vision 'in the year that King Uzziah died' (Isa. 6); advised Kings Ahaz and Hezekiah; warned against alliances with foreign powers.",
+      "books": [
+        "Isaiah"
+      ],
+      "authorshipNote": "Isaiah 1:1 names Isaiah son of Amoz. Scholars commonly divide the book into First Isaiah (chs. 1–39), Second Isaiah (chs. 40–55, exile) and Third Isaiah (chs. 56–66, after the exile)."
+    },
+    {
+      "id": "ezekiel",
+      "name": "Ezekiel son of Buzi",
+      "era": "c. 593–571 BC",
+      "background": "A priest deported to Babylon in 597 BC.",
+      "role": "Prophet among the exiles in Babylon.",
+      "keyEvents": "Saw his opening vision by the river Chebar; acted out symbolic signs; prophesied the fall of Jerusalem and later its restoration, including the vision of dry bones and a new temple.",
+      "books": [
+        "Ezekiel"
+      ],
+      "authorshipNote": "The book presents itself in the first person as Ezekiel's visions. Scholars think it reflects much of the historical Ezekiel, with additions by later followers."
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel",
+      "era": "Traditionally 6th century BC; scholars date the final book c. 168–164 BC",
+      "background": "A young Judean taken to Babylon, according to the book; served in royal courts.",
+      "role": "Wise man and interpreter of dreams; presented as a visionary.",
+      "keyEvents": "Refused the king's food; interpreted Nebuchadnezzar's dreams; survived the lions' den; received apocalyptic visions.",
+      "books": [
+        "Daniel"
+      ],
+      "authorshipNote": "Traditionally Daniel himself. Scholars date the final book to the Maccabean crisis because its visions closely track 2nd-century BC events."
+    },
+    {
+      "id": "anonymous-ot",
+      "name": "Anonymous Old Testament writers",
+      "era": "Various; mostly post-exilic in scholarly dating",
+      "background": "Unknown writers. The books of Job, Esther and Jonah do not name an author.",
+      "role": "Unknown; likely scribes or teachers.",
+      "keyEvents": "Not known. Tradition offers suggestions: Jewish tradition credits Moses with Job and the Men of the Great Assembly with Esther; Jonah is a story about the prophet Jonah.",
+      "books": [
+        "Esther",
+        "Job",
+        "Jonah"
+      ],
+      "authorshipNote": "These books are anonymous. Scholarly dates: Job c. 6th–4th century BC, Esther c. 4th–3rd century BC, Jonah Persian or Hellenistic."
+    },
+    {
+      "id": "hosea",
+      "name": "Hosea son of Beeri",
+      "era": "c. 750–720 BC",
+      "background": "A prophet in the northern kingdom of Israel; his marriage to Gomer is used as a symbol in the book.",
+      "role": "Prophet to the northern kingdom.",
+      "keyEvents": "Called to marry Gomer; named his children symbolically; warned Israel before its fall to Assyria in 722 BC.",
+      "books": [
+        "Hosea"
+      ],
+      "authorshipNote": "Hosea 1:1 names him. Scholars date the core to the late 8th century BC, with later expansion."
+    },
+    {
+      "id": "joel",
+      "name": "Joel son of Pethuel",
+      "era": "Uncertain; scholars often c. 5th–4th century BC",
+      "background": "Known only from his book; his father's name is given as Pethuel.",
+      "role": "Prophet in Judah.",
+      "keyEvents": "Described a locust plague and called the people to repentance; promised God's Spirit poured out on all people (Joel 2:28).",
+      "books": [
+        "Joel"
+      ],
+      "authorshipNote": "The book gives no date, so its era is debated."
+    },
+    {
+      "id": "amos",
+      "name": "Amos of Tekoa",
+      "era": "c. 760–750 BC",
+      "background": "A shepherd and fig-tree farmer from Tekoa in Judah (Amos 1:1; 7:14).",
+      "role": "Prophet sent to the northern kingdom.",
+      "keyEvents": "Preached at Bethel against social injustice and empty worship; confronted the priest Amaziah.",
+      "books": [
+        "Amos"
+      ],
+      "authorshipNote": "Amos 1:1 names him. Scholars date the earliest layer to the first half of the 8th century BC."
+    },
+    {
+      "id": "obadiah",
+      "name": "Obadiah",
+      "era": "c. 6th century BC",
+      "background": "Known only from his short book; the name means 'servant of the LORD'.",
+      "role": "Prophet against Edom.",
+      "keyEvents": "Announced judgment on Edom for its role against Judah.",
+      "books": [
+        "Obadiah"
+      ],
+      "authorshipNote": "Scholars place its core around the fall of Jerusalem in 586 BC."
+    },
+    {
+      "id": "micah",
+      "name": "Micah of Moresheth",
+      "era": "c. 750–700 BC",
+      "background": "From Moresheth, a town in the Judean countryside.",
+      "role": "Prophet in Judah, contemporary with Isaiah.",
+      "keyEvents": "Denounced corrupt leaders; foretold the fall of Samaria and Jerusalem; called for justice, kindness and humility (Mic. 6:8).",
+      "books": [
+        "Micah"
+      ],
+      "authorshipNote": "Micah 1:1 names him. Scholars date chapters 1–3 to the late 8th century BC."
+    },
+    {
+      "id": "nahum",
+      "name": "Nahum the Elkoshite",
+      "era": "c. 663–612 BC",
+      "background": "Known only from his book; his hometown Elkosh is unidentified.",
+      "role": "Prophet announcing the fall of Nineveh, capital of Assyria.",
+      "keyEvents": "Proclaimed judgment on Nineveh, which fell in 612 BC.",
+      "books": [
+        "Nahum"
+      ],
+      "authorshipNote": "Assumes the fall of Thebes (663 BC), giving a date range."
+    },
+    {
+      "id": "habakkuk",
+      "name": "Habakkuk",
+      "era": "c. late 7th century BC",
+      "background": "Known only from his book.",
+      "role": "Prophet who questioned God about injustice.",
+      "keyEvents": "Complained to God about violence; was told of the rising Babylonians; closed with a prayer of trust (Hab. 3).",
+      "books": [
+        "Habakkuk"
+      ],
+      "authorshipNote": "Scholars often date it shortly before 605 BC."
+    },
+    {
+      "id": "zephaniah",
+      "name": "Zephaniah son of Cushi",
+      "era": "c. 640–609 BC",
+      "background": "Traced his ancestry to Hezekiah (Zeph. 1:1).",
+      "role": "Prophet in Judah during Josiah's reign.",
+      "keyEvents": "Announced the 'day of the LORD' and called for humble seeking of God.",
+      "books": [
+        "Zephaniah"
+      ],
+      "authorshipNote": "Zephaniah 1:1 dates him to Josiah's reign."
+    },
+    {
+      "id": "haggai",
+      "name": "Haggai",
+      "era": "520 BC",
+      "background": "A prophet in Jerusalem after the return from exile.",
+      "role": "Prophet who urged rebuilding the temple.",
+      "keyEvents": "Delivered dated messages in 520 BC encouraging Zerubbabel and Joshua the high priest to rebuild.",
+      "books": [
+        "Haggai"
+      ],
+      "authorshipNote": "Haggai 1:1 dates him to the second year of Darius."
+    },
+    {
+      "id": "zechariah",
+      "name": "Zechariah son of Berechiah",
+      "era": "c. 520–518 BC; chapters 9–14 later",
+      "background": "A prophet and priest (Zech. 1:1).",
+      "role": "Prophet alongside Haggai encouraging the returned exiles.",
+      "keyEvents": "Received night visions; urged rebuilding the temple.",
+      "books": [
+        "Zechariah"
+      ],
+      "authorshipNote": "Scholars often see chapters 9–14 as later additions from the 5th–3rd centuries BC."
+    },
+    {
+      "id": "malachi",
+      "name": "Malachi",
+      "era": "c. 5th century BC",
+      "background": "Known only from his book; 'Malachi' may be a title meaning 'my messenger' (Mal. 3:1).",
+      "role": "Prophet after the exile, concerned with worship and covenant faithfulness.",
+      "keyEvents": "Challenged priests and people over offerings, divorce and tithes; promised a coming messenger.",
+      "books": [
+        "Malachi"
+      ],
+      "authorshipNote": "Scholars place it in the 5th century BC, near the time of Ezra and Nehemiah."
+    },
+    {
+      "id": "matthew",
+      "name": "Matthew (Levi)",
+      "era": "1st century AD",
+      "background": "A tax collector called by Jesus (Matt. 9:9), also called Levi (Luke 5:27).",
+      "role": "One of the twelve apostles.",
+      "keyEvents": "Left his tax booth to follow Jesus; listed among the twelve.",
+      "books": [
+        "Matthew"
+      ],
+      "authorshipNote": "The Gospel does not name its author. From the 2nd century the church tied it to Matthew (Papias). Scholars generally date it c. AD 80–90."
+    },
+    {
+      "id": "mark",
+      "name": "John Mark",
+      "era": "1st century AD",
+      "background": "A Jerusalem believer whose mother's house hosted the early church (Acts 12:12); cousin of Barnabas (Col. 4:10).",
+      "role": "Missionary companion of Paul and Barnabas, and later associated with Peter.",
+      "keyEvents": "Traveled with Paul and Barnabas on the first missionary journey and left early; later reconciled and useful to Paul (2 Tim. 4:11).",
+      "books": [
+        "Mark"
+      ],
+      "authorshipNote": "The Gospel does not name its author. Papias said Mark wrote down Peter's preaching. Widely seen as the earliest Gospel, c. AD 65–73."
+    },
+    {
+      "id": "luke",
+      "name": "Luke",
+      "era": "1st century AD",
+      "background": "A Gentile companion of Paul, called 'the beloved physician' (Col. 4:14).",
+      "role": "Physician, travel companion and historian.",
+      "keyEvents": "Joined Paul on journeys (the 'we' passages in Acts); stayed with Paul in his imprisonment.",
+      "books": [
+        "Luke",
+        "Acts"
+      ],
+      "authorshipNote": "Luke and Acts are anonymous and addressed to Theophilus. Early church tradition (late 2nd century) names Luke. Scholars date both c. AD 80–90."
+    },
+    {
+      "id": "john",
+      "name": "John the apostle (and the 'Johannine' writers)",
+      "era": "Late 1st century AD",
+      "background": "A fisherman, son of Zebedee and brother of James; one of Jesus' closest disciples.",
+      "role": "Apostle; traditionally the 'disciple whom Jesus loved'.",
+      "keyEvents": "Called from his fishing boat; present at key moments in the Gospels; tradition says he lived to old age in Ephesus and was exiled to Patmos.",
+      "books": [
+        "John",
+        "1 John",
+        "2 John",
+        "3 John",
+        "Revelation"
+      ],
+      "authorshipNote": "Tradition from the late 2nd century links the Gospel, 1–3 John and Revelation to John. 2 and 3 John name the author only as 'the elder'; Revelation names 'John' of Patmos. Scholars debate whether one person wrote all five and often speak of a 'Johannine community'."
+    },
+    {
+      "id": "paul",
+      "name": "Paul (Saul of Tarsus)",
+      "era": "c. AD 5–65",
+      "background": "A Jew from Tarsus, a Pharisee trained under Gamaliel, and a Roman citizen; a tentmaker by trade (Acts 18:3).",
+      "role": "Apostle to the Gentiles; missionary and letter writer.",
+      "keyEvents": "Persecuted the early church; encountered the risen Christ on the road to Damascus; made missionary journeys across Asia Minor and Greece; imprisoned; traditionally martyred in Rome under Nero.",
+      "books": [
+        "Romans",
+        "1 Corinthians",
+        "2 Corinthians",
+        "Galatians",
+        "Philippians",
+        "1 Thessalonians",
+        "Philemon",
+        "Ephesians",
+        "Colossians",
+        "2 Thessalonians",
+        "1 Timothy",
+        "2 Timothy",
+        "Titus"
+      ],
+      "authorshipNote": "Seven letters are widely accepted as Paul's own: Romans, 1–2 Corinthians, Galatians, Philippians, 1 Thessalonians, Philemon. Ephesians, Colossians, 2 Thessalonians and the Pastorals (1–2 Timothy, Titus) name Paul but are disputed by many scholars."
+    },
+    {
+      "id": "anonymous-hebrews",
+      "name": "Anonymous author of Hebrews",
+      "era": "c. AD 60–90",
+      "background": "Unknown. A skilled Greek writer addressing Christians familiar with the Old Testament priesthood.",
+      "role": "Teacher or preacher; Hebrews reads like a sermon.",
+      "keyEvents": "Not known. Candidates proposed over the centuries include Paul, Barnabas, Apollos, Luke and Priscilla.",
+      "books": [
+        "Hebrews"
+      ],
+      "authorshipNote": "The letter names no author. Origen (3rd century) said only God knows who wrote it. Nearly all modern scholars regard it as not by Paul."
+    },
+    {
+      "id": "james",
+      "name": "James, brother of Jesus",
+      "era": "Died c. AD 62",
+      "background": "One of Jesus' brothers (Mark 6:3); not a follower during Jesus' ministry but later a witness of the resurrection (1 Cor. 15:7).",
+      "role": "Leader of the Jerusalem church.",
+      "keyEvents": "Presided at the Jerusalem council (Acts 15); known for piety; killed in Jerusalem c. AD 62, according to Josephus.",
+      "books": [
+        "James"
+      ],
+      "authorshipNote": "James 1:1 names 'James'. Traditionally James the brother of Jesus. Some scholars think the polished Greek points to a later writer."
+    },
+    {
+      "id": "peter",
+      "name": "Peter (Simon)",
+      "era": "Died c. AD 64–67",
+      "background": "A fisherman from Bethsaida, brother of Andrew; originally named Simon.",
+      "role": "Leading apostle and spokesman of the twelve; leader in the early Jerusalem church.",
+      "keyEvents": "Called by Jesus; confessed Jesus as the Messiah; denied Jesus three times and was restored; preached at Pentecost; traditionally martyred in Rome under Nero.",
+      "books": [
+        "1 Peter",
+        "2 Peter"
+      ],
+      "authorshipNote": "1 Peter names Peter and mentions Silvanus as a helper; some scholars think a follower wrote it. 2 Peter names Simeon Peter, but many scholars regard it as a later work written in Peter's name (often c. AD 110)."
+    },
+    {
+      "id": "jude",
+      "name": "Jude, brother of James",
+      "era": "Mid-to-late 1st century AD",
+      "background": "Names himself 'a servant of Jesus Christ and brother of James'; traditionally another brother of Jesus (Mark 6:3).",
+      "role": "Early Christian teacher.",
+      "keyEvents": "Little is known beyond the letter.",
+      "books": [
+        "Jude"
+      ],
+      "authorshipNote": "Jude 1 names Jude. Some scholars think the reference to 'the apostles' (v. 17) points to a later writer."
+    }
+  ]
+}

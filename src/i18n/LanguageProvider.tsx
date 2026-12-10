@@ -8,10 +8,19 @@ import { LanguageContext, type LanguageContextValue } from './language-context'
 
 const STORAGE_KEY = 'bible-verse-tracker.language'
 const RED_LETTER_KEY = 'bible-verse-tracker.red-letter'
+const SHOW_AUTHORS_KEY = 'bible-verse-tracker.show-authors'
 
 function readRedLetter(): boolean {
   try {
     return localStorage.getItem(RED_LETTER_KEY) !== '0'
+  } catch {
+    return true
+  }
+}
+
+function readShowAuthors(): boolean {
+  try {
+    return localStorage.getItem(SHOW_AUTHORS_KEY) !== '0'
   } catch {
     return true
   }
@@ -39,6 +48,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     pt: readStoredVersion('pt'),
   }))
   const [redLetter, setRedLetterState] = useState(readRedLetter)
+  const [showAuthors, setShowAuthorsState] = useState(readShowAuthors)
 
   const versionId = chosen[language]
   const versionName = versionById(versionId)?.name ?? versionsFor(language)[0].name
@@ -77,9 +87,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           // The choice still applies until the page closes.
         }
       },
+      showAuthors,
+      setShowAuthors: (enabled) => {
+        setShowAuthorsState(enabled)
+        try {
+          localStorage.setItem(SHOW_AUTHORS_KEY, enabled ? '1' : '0')
+        } catch {
+          // The choice still applies until the page closes.
+        }
+      },
       t: (key, vars) => translate(language, key, vars),
     }),
-    [language, versionId, versionName, redLetter],
+    [language, versionId, versionName, redLetter, showAuthors],
   )
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
