@@ -5,12 +5,14 @@ export function filterVerses(
   verses: readonly Verse[],
   query: string,
   categoryId: string | null,
+  bookIndexes: ReadonlySet<number> | null = null,
 ): Verse[] {
   const tokens = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
   const visible: Verse[] = []
 
   for (const verse of verses) {
     if (categoryId !== null && !verse.categoryIds.includes(categoryId)) continue
+    if (bookIndexes && (verse.passage === undefined || !bookIndexes.has(verse.passage.bookIndex))) continue
     if (tokens.length === 0) {
       visible.push(verse)
       continue

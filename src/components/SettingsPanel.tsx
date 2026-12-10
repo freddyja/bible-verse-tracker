@@ -1,6 +1,7 @@
 import { LanguagePicker } from './LanguagePicker'
 import { GreetingNameField } from './GreetingNameField'
 import { InstallSettings } from './InstallOffer'
+import { AuthorInfoToggle } from './AuthorInfoToggle'
 import { RedLetterToggle } from './RedLetterToggle'
 import { VersionPicker } from './VersionPicker'
 import { VoiceSettings } from './VoiceSettings'
@@ -20,6 +21,7 @@ export function SettingsPanel({ hasPlan, onReadingOptions, onPlan }: SettingsPan
       <GreetingNameField />
       <VersionPicker hint />
       <RedLetterToggle hint />
+      <AuthorInfoToggle hint />
       <VoiceSettings />
       <InstallSettings />
       <div className="settings-links">

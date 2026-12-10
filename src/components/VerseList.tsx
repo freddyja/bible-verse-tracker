@@ -1,39 +1,79 @@
+import { useState } from 'react'
+import { attribution, bookAuthorByIndex, type AuthorChoice } from '../data/bookAuthors'
 import { categoryDisplayName } from '../data/categoryLabel'
 import type { Category, Verse } from '../data/types'
 import { useLanguage } from '../i18n/useLanguage'
+import { BookAuthorSheet } from './BookAuthorSheet'
 
 type VerseListProps = {
   verses: Verse[]
   categories: Category[]
+  authors: readonly AuthorChoice[]
   voiceNoteIds: readonly string[]
   totalCount: number
   query: string
   categoryId: string | null
+  authorId: string | null
   onQueryChange: (query: string) => void
   onCategoryChange: (categoryId: string | null) => void
+  onAuthorChange: (authorId: string | null) => void
   onOpenVerse: (verseId: string) => void
+}
+
+function VerseAuthorChip({ bookIndex }: { bookIndex: number }) {
+  const { showAuthors, t } = useLanguage()
+  const [open, setOpen] = useState(false)
+  if (!showAuthors) return null
+  const entry = bookAuthorByIndex(bookIndex)
+  if (!entry) return null
+  const attr = attribution(entry.record)
+  const label = attr.chipName ? t('authorAttributed', { name: attr.chipName }) : t('authorUnknown')
+  return (
+    <div className="card-author">
+      <button type="button" className="author-chip" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        {label}
+      </button>
+      {open ? <BookAuthorSheet bookIndex={bookIndex} onClose={() => setOpen(false)} /> : null}
+    </div>
+  )
 }
 
 export function VerseList({
   verses,
   categories,
+  authors,
   voiceNoteIds,
   totalCount,
   query,
   categoryId,
+  authorId,
   onQueryChange,
   onCategoryChange,
+  onAuthorChange,
   onOpenVerse,
 }: VerseListProps) {
   const { t } = useLanguage()
   const label = (category: Category) => categoryDisplayName(category, t)
   const activeCategory = categories.find((category) => category.id === categoryId) ?? null
+  const activeAuthor = authors.find((author) => author.id === authorId) ?? null
   const categoriesById = new Map(categories.map((category) => [category.id, category]))
   const voices = new Set(voiceNoteIds)
   const trimmedQuery = query.trim()
 
   let emptyMessage = t('emptyNone')
-  if (totalCount > 0 && activeCategory && trimmedQuery) {
+  if (totalCount > 0 && activeCategory && activeAuthor && trimmedQuery) {
+    emptyMessage = t('emptySearchCategoryAuthor', {
+      category: label(activeCategory),
+      author: activeAuthor.name,
+      query: trimmedQuery,
+    })
+  } else if (totalCount > 0 && activeCategory && activeAuthor) {
+    emptyMessage = t('emptyCategoryAuthor', { category: label(activeCategory), author: activeAuthor.name })
+  } else if (totalCount > 0 && activeAuthor && trimmedQuery) {
+    emptyMessage = t('emptySearchAuthor', { author: activeAuthor.name, query: trimmedQuery })
+  } else if (totalCount > 0 && activeAuthor) {
+    emptyMessage = t('emptyAuthor', { author: activeAuthor.name })
+  } else if (totalCount > 0 && activeCategory && trimmedQuery) {
     emptyMessage = t('emptySearchCategory', { name: label(activeCategory), query: trimmedQuery })
   } else if (totalCount > 0 && trimmedQuery) {
     emptyMessage = t('emptySearch', { query: trimmedQuery })
@@ -76,6 +116,31 @@ export function VerseList({
         ))}
       </div>
 
+      {authors.length > 0 ? (
+        <div className="author-filter">
+          <p className="filter-label" id="author-filter-label">
+            {t('filterByAuthor')}
+          </p>
+          <div className="chips" role="group" aria-labelledby="author-filter-label">
+            <button type="button" className="chip" aria-pressed={authorId === null} onClick={() => onAuthorChange(null)}>
+              {t('all')}
+            </button>
+            {authors.map((author) => (
+              <button
+                key={author.id}
+                type="button"
+                className="chip"
+                lang="en"
+                aria-pressed={author.id === authorId}
+                onClick={() => onAuthorChange(author.id)}
+              >
+                {author.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
       <p className="count" aria-live="polite">
         {verses.length === 1 ? t('countOne') : t('countMany', { count: verses.length })}
       </p>
@@ -98,6 +163,7 @@ export function VerseList({
                     <span className="verse-text">{verse.text}</span>
                     {verse.note ? <span className="note">{verse.note}</span> : null}
                   </button>
+                  {verse.passage ? <VerseAuthorChip bookIndex={verse.passage.bookIndex} /> : null}
                   {verseCategories.length > 0 || hasVoice ? (
                     <div className="card-pills">
                       {hasVoice ? <span className="pill pill-static">{t('voicePill')}</span> : null}

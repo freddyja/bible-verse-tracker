@@ -11,6 +11,8 @@ export type LanguageContextValue = {
   setVersion: (versionId: string) => void
   redLetter: boolean
   setRedLetter: (enabled: boolean) => void
+  showAuthors: boolean
+  setShowAuthors: (enabled: boolean) => void
   t: (key: MessageKey, vars?: Record<string, string | number>) => string
 }
 

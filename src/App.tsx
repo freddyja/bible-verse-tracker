@@ -19,6 +19,7 @@ import { VerseForm } from './components/VerseForm'
 import { VerseList } from './components/VerseList'
 import { RedLetterToggle } from './components/RedLetterToggle'
 import { VersionPicker } from './components/VersionPicker'
+import { authorsForVerses, bookIndexSet } from './data/bookAuthors'
 import { filterVerses } from './data/filter'
 import type { Passage } from './data/types'
 import { useLibrary } from './hooks/useLibrary'
@@ -113,6 +114,7 @@ export default function App() {
   const [view, setView] = useState<View>({ kind: 'tabs' })
   const [query, setQuery] = useState('')
   const [categoryId, setCategoryId] = useState<string | null>(null)
+  const [authorId, setAuthorId] = useState<string | null>(null)
   const readActive = view.kind === 'tabs' && panel === null && tab === 'read'
   const bible = useBibleHistory(readActive)
   const read = bible.read
@@ -122,9 +124,14 @@ export default function App() {
       ? categoryId
       : null
 
+  const libraryAuthors = useMemo(() => authorsForVerses(library.verses), [library.verses])
+  const activeAuthorId =
+    authorId !== null && libraryAuthors.some((author) => author.id === authorId) ? authorId : null
+  const authorBooks = useMemo(() => (activeAuthorId ? bookIndexSet(activeAuthorId) : null), [activeAuthorId])
+
   const visibleVerses = useMemo(
-    () => filterVerses(library.verses, query, activeCategoryId),
-    [library.verses, query, activeCategoryId],
+    () => filterVerses(library.verses, query, activeCategoryId, authorBooks),
+    [library.verses, query, activeCategoryId, authorBooks],
   )
 
   const editingVerse =
@@ -624,12 +631,15 @@ export default function App() {
             <VerseList
               verses={visibleVerses}
               categories={library.categories}
+              authors={libraryAuthors}
               voiceNoteIds={library.voiceNoteIds}
               totalCount={library.verses.length}
               query={query}
               categoryId={activeCategoryId}
+              authorId={activeAuthorId}
               onQueryChange={setQuery}
               onCategoryChange={setCategoryId}
+              onAuthorChange={setAuthorId}
               onOpenVerse={(verseId) => {
                 listen.stop()
                 setView({ kind: 'edit', verseId, returnTo: { kind: 'saved' } })

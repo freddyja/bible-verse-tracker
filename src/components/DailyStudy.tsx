@@ -2,6 +2,7 @@ import type { MessageKey } from '../i18n/messages'
 import { useLanguage } from '../i18n/useLanguage'
 import type { ContextSource, TodaySource } from '../scripture/studyNotes'
 import { useStudyLayers } from '../scripture/useStudyLayers'
+import { BookAuthorLead } from './BookAuthorLead'
 
 function Paragraphs({ text }: { text: string }) {
   const paragraphs = text.split(/\n\n+/).filter((paragraph) => paragraph.length > 0)
@@ -119,6 +120,7 @@ export function DailyStudy({ bookIndex, chapter, verse }: DailyStudyProps) {
         </summary>
         <div className="study-acc-body">
           <p className="field-note">{t('dailyReflectionHint')}</p>
+          <BookAuthorLead bookIndex={bookIndex} />
           {study.thenNote ? (
             <>
               <p className="meaning-range">{t('studyBookNote')}</p>

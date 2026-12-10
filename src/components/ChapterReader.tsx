@@ -7,6 +7,7 @@ import { ListenBar } from './ListenBar'
 import { ReadChrome } from './ReadChrome'
 import { ScriptureText } from './ScriptureText'
 import { BookArt } from './BookArt'
+import { BookAuthorSheet } from './BookAuthorSheet'
 import { VerseSheet } from './VerseSheet'
 import { releaseDictation } from '../speech/dictation'
 import type { ListenController } from '../speech/useListen'
@@ -74,6 +75,7 @@ export function ChapterReader({
     startVerse === null ? null : { bookIndex: startBook, chapter: startChapter, verse: startVerse },
   )
   const [sheetOpen, setSheetOpen] = useState(false)
+  const [aboutBook, setAboutBook] = useState<number | null>(null)
   const [explain, setExplain] = useState(false)
   const [chosen, setChosen] = useState<PassageRef[]>([])
   const [savingChosen, setSavingChosen] = useState(false)
@@ -488,11 +490,30 @@ export function ChapterReader({
             {slice.chapter === 1 ? (
               <header className="book-open">
                 <BookArt bookId={book.id} />
-                <h2>{name}</h2>
+                <h2>
+                  <button
+                    type="button"
+                    className="book-title-button"
+                    aria-haspopup="dialog"
+                    aria-label={t('aboutBookNamed', { name })}
+                    onClick={() => setAboutBook(slice.bookIndex)}
+                  >
+                    {name}
+                  </button>
+                </h2>
               </header>
             ) : (
               <h2 className="scroll-chapter-label">
-                {name} {slice.chapter}
+                <button
+                  type="button"
+                  className="book-title-button"
+                  aria-haspopup="dialog"
+                  aria-label={t('aboutBookNamed', { name })}
+                  onClick={() => setAboutBook(slice.bookIndex)}
+                >
+                  {name}
+                </button>
+                <span> {slice.chapter}</span>
               </h2>
             )}
             <div className="scripture">
@@ -610,6 +631,7 @@ export function ChapterReader({
         </div>
       ) : null}
       {tablet ? null : studySheet}
+      {aboutBook !== null ? <BookAuthorSheet bookIndex={aboutBook} onClose={() => setAboutBook(null)} /> : null}
       </div>
       {tablet ? (
         <aside className="study-rail" aria-label={t('studyPaneLabel')}>

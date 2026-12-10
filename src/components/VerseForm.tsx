@@ -11,6 +11,7 @@ import type { ListenController } from '../speech/useListen'
 import { useLanguage } from '../i18n/useLanguage'
 import { ListenBar } from './ListenBar'
 import type { MessageKey } from '../i18n/messages'
+import { BookAuthorSheet } from './BookAuthorSheet'
 import { ConfirmDialog } from './ConfirmDialog'
 import { LexiconNote } from './LexiconPanel'
 import { MeaningNote } from './MeaningNote'
@@ -79,6 +80,7 @@ export function VerseForm({
   const [parallelOpen, setParallelOpen] = useState(false)
   const [meaningOpen, setMeaningOpen] = useState(false)
   const [lexiconOpen, setLexiconOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
 
   const verseId = verse?.id
   const shelfKeep = {
@@ -196,6 +198,8 @@ export function VerseForm({
       setBusy(false)
     }
   }
+
+  const aboutPassage = aboutOpen ? parseReference(reference) : null
 
   async function handleDelete() {
     if (!verse) return
@@ -323,6 +327,11 @@ export function VerseForm({
           }}
         >
           {t('readInScripture')}
+        </button>
+      ) : null}
+      {parseReference(reference) ? (
+        <button type="button" className="text-button author-entry" aria-haspopup="dialog" onClick={() => setAboutOpen(true)}>
+          {t('aboutThisBook')}
         </button>
       ) : null}
 
@@ -458,6 +467,10 @@ export function VerseForm({
 
       {meaningOpen ? (
         <MeaningNote reference={reference} locked={recording} keep={shelfKeep} onClose={() => setMeaningOpen(false)} />
+      ) : null}
+
+      {aboutPassage ? (
+        <BookAuthorSheet bookIndex={aboutPassage.bookIndex} onClose={() => setAboutOpen(false)} />
       ) : null}
 
       {relatedOpen ? (

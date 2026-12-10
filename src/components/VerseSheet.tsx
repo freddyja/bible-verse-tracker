@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n/useLanguage'
 import type { MessageKey } from '../i18n/messages'
 import { parallelPassages, relatedPassages, type ParallelHit, type ScriptureHit } from '../scripture/api'
 import { formatPassage, formatPassageRange, samePassage, type PassageRef } from '../scripture/passages'
+import { BookAuthorSheet } from './BookAuthorSheet'
 import { LexiconBody } from './LexiconPanel'
 import { MeaningBody } from './MeaningNote'
 import { ParallelEmptyNote } from './ParallelEmptyNote'
@@ -61,6 +62,7 @@ export function VerseSheet({
   const returnFocus = useRef<Tool | null>(null)
   const { language, versionId, t } = useLanguage()
   const [tool, setTool] = useState<Tool | null>(initialTool)
+  const [aboutOpen, setAboutOpen] = useState(false)
   const [shelfAim, setShelfAim] = useState<PassageRef | null>(null)
   const [related, setRelated] = useState<{ key: string; rows: ScriptureHit[] } | null>(null)
   const [parallel, setParallel] = useState<{ key: string; rows: ParallelHit[] } | null>(null)
@@ -188,9 +190,19 @@ export function VerseSheet({
             {reference}
           </h2>
           {tool === null ? (
-            <p className="verse-sheet-snippet">
-              <ScriptureText bookIndex={passage.bookIndex} chapter={passage.chapter} verse={passage.verse} text={text} />
-            </p>
+            <>
+              <p className="verse-sheet-snippet">
+                <ScriptureText bookIndex={passage.bookIndex} chapter={passage.chapter} verse={passage.verse} text={text} />
+              </p>
+              <button
+                type="button"
+                className="text-button author-entry"
+                aria-haspopup="dialog"
+                onClick={() => setAboutOpen(true)}
+              >
+                {t('aboutThisBook')}
+              </button>
+            </>
           ) : null}
         </div>
         <button
@@ -389,6 +401,7 @@ export function VerseSheet({
           </section>
         ) : null}
       </div>
+      {aboutOpen ? <BookAuthorSheet bookIndex={passage.bookIndex} onClose={() => setAboutOpen(false)} /> : null}
     </>
   )
 
