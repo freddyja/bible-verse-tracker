@@ -517,6 +517,16 @@ const en = {
   emptySearchAuthor: 'Nothing by {author} matches “{query}”.',
   emptyCategoryAuthor: 'No verses in {category} by {author} yet.',
   emptySearchCategoryAuthor: 'Nothing in {category} by {author} matches “{query}”.',
+  authorOccupation: 'Background / occupation',
+  authorWrittenTo: 'Written to',
+  authorWhy: 'Why it was written',
+  authorPlace: 'Where written',
+  authorCanon: 'In the canon',
+  authorTheories: 'Alternative theories',
+  sourceEyewitness: 'Eyewitness',
+  sourceCompiled: 'Compiled',
+  sourceMixed: 'Eyewitness and compiled',
+  sourceUnknown: 'Not stated',
 } as const
 
 export type MessageKey = keyof typeof en
@@ -1039,6 +1049,16 @@ const es: Record<MessageKey, string> = {
   emptySearchAuthor: 'Nada de {author} coincide con “{query}”.',
   emptyCategoryAuthor: 'No hay versículos en {category} de {author}.',
   emptySearchCategoryAuthor: 'Nada en {category} de {author} coincide con “{query}”.',
+  authorOccupation: 'Trasfondo y oficio',
+  authorWrittenTo: 'Escrito para',
+  authorWhy: 'Por qué se escribió',
+  authorPlace: 'Dónde se escribió',
+  authorCanon: 'En el canon',
+  authorTheories: 'Otras propuestas',
+  sourceEyewitness: 'Testigo ocular',
+  sourceCompiled: 'Compilado',
+  sourceMixed: 'Testigo y compilación',
+  sourceUnknown: 'No se indica',
 }
 
 const pt: Record<MessageKey, string> = {
@@ -1561,6 +1581,16 @@ const pt: Record<MessageKey, string> = {
   emptySearchAuthor: 'Nada de {author} corresponde a “{query}”.',
   emptyCategoryAuthor: 'Nenhum versículo em {category} de {author}.',
   emptySearchCategoryAuthor: 'Nada em {category} de {author} corresponde a “{query}”.',
+  authorOccupation: 'Contexto e ofício',
+  authorWrittenTo: 'Escrito para',
+  authorWhy: 'Por que foi escrito',
+  authorPlace: 'Onde foi escrito',
+  authorCanon: 'No cânone',
+  authorTheories: 'Outras propostas',
+  sourceEyewitness: 'Testemunha ocular',
+  sourceCompiled: 'Compilado',
+  sourceMixed: 'Testemunho e compilação',
+  sourceUnknown: 'Não se indica',
 }
 
 export const messages: Record<Language, Record<MessageKey, string>> = { en, es, pt }
